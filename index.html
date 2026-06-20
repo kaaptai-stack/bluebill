@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1E3A8A" />
+  <title>BlueBill - FMCG Invoicing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* ============================================================
+   BlueBill — FMCG Invoicing  |  Royale Blue design system
+   ============================================================ */
+
+:root {
+  /* Royale blue palette */
+  --blue-900: #16245c;
+  --blue-800: #1e3a8a;
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-500: #3b66f0;
+  --blue-100: #e8eefc;
+  --blue-50:  #f3f6ff;
+
+  --primary: var(--blue-700);
+  --primary-dark: var(--blue-800);
+  --grad: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #3b66f0 100%);
+
+  --ink-900: #0f172a;
+  --ink-700: #334155;
+  --ink-500: #64748b;
+  --ink-400: #94a3b8;
+  --line: #e6e9f0;
+  --surface: #ffffff;
+  --bg: #f5f7fc;
+
+  --success: #16a34a;
+  --success-bg: #e8f7ee;
+  --warn: #d97706;
+  --warn-bg: #fdf3e6;
+  --danger: #dc2626;
+  --danger-bg: #fdeaea;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+
+  --shadow-sm: 0 1px 2px rgba(16,36,92,.06), 0 1px 3px rgba(16,36,92,.05);
+  --shadow-md: 0 6px 18px rgba(16,36,92,.08);
+  --shadow-lg: 0 18px 40px rgba(16,36,92,.16);
+  --shadow-blue: 0 10px 24px rgba(37,99,235,.35);
+
+  --maxw: 460px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink-900);
+  background: #dfe5f3;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* Phone-framed shell, but fluid on real mobile */
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: var(--maxw);
+  min-height: 100vh;
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 480px) {
+  .app-shell {
+    margin: 22px 0;
+    min-height: calc(100vh - 44px);
+    border-radius: 30px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid #d7deee;
+  }
+}
+
+/* ---------- Screen scaffold ---------- */
+.screen { flex: 1; display: flex; flex-direction: column; min-height: 0; animation: fade .28s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px);} to {opacity:1; transform:none;} }
+@keyframes pop { from { opacity:0; transform: scale(.96);} to {opacity:1; transform:none;} }
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 18px 110px;
+}
+.scroll.no-nav { padding-bottom: 28px; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 18px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .back {
+  width: 38px; height: 38px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--blue-50); color: var(--primary);
+  border: none; cursor: pointer; flex: none;
+}
+.topbar h1 { font-size: 18px; font-weight: 700; letter-spacing: -.2px; }
+.topbar .sub { font-size: 12.5px; color: var(--ink-500); font-weight: 500; }
+.topbar .grow { flex: 1; }
+.topbar .t-action {
+  border: none; background: var(--blue-50); color: var(--primary);
+  font-weight: 600; font-size: 13px; padding: 9px 14px; border-radius: 11px; cursor: pointer;
+}
+
+/* ---------- Gradient header (home/profile) ---------- */
+.hero {
+  background: var(--grad);
+  color: #fff;
+  padding: 20px 20px 26px;
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: ""; position: absolute; right: -40px; top: -50px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(255,255,255,.08);
+}
+.hero .row { display: flex; align-items: center; gap: 12px; position: relative; }
+.hero .greet { font-size: 13px; opacity: .85; font-weight: 500; }
+.hero .name { font-size: 19px; font-weight: 700; letter-spacing: -.2px; }
+.avatar {
+  width: 46px; height: 46px; border-radius: 14px; flex: none;
+  background: rgba(255,255,255,.2); display: grid; place-items: center;
+  font-weight: 700; font-size: 17px; border: 1.5px solid rgba(255,255,255,.35);
+}
+.hero .bell {
+  margin-left: auto; width: 42px; height: 42px; border-radius: 13px;
+  background: rgba(255,255,255,.16); display: grid; place-items: center; color: #fff; border: none; cursor: pointer;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+.section-title {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 22px 2px 12px;
+}
+.section-title h2 { font-size: 15.5px; font-weight: 700; }
+.section-title a { font-size: 13px; color: var(--primary); font-weight: 600; text-decoration: none; cursor: pointer; }
+.item-actions { display: flex; gap: 8px; }
+.mini-btn { border: 1.5px solid var(--blue-100); background: var(--blue-50); color: var(--primary); font-weight: 600; font-size: 12.5px; padding: 7px 14px; border-radius: 10px; cursor: pointer; font-family: inherit; transition: transform .1s; }
+.mini-btn:active { transform: scale(.95); }
+
+/* stat tiles */
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; position: relative; padding: 0 2px; }
+.stat {
+  background: var(--surface); border-radius: var(--r-lg); padding: 15px 15px 14px;
+  box-shadow: var(--shadow-md); border: 1px solid var(--line);
+}
+.stat .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 9px; }
+.stat .ic.b { background: var(--blue-100); color: var(--primary); }
+.stat .ic.g { background: var(--success-bg); color: var(--success); }
+.stat .ic.o { background: var(--warn-bg); color: var(--warn); }
+.stat .ic.p { background: #efeaff; color: #6d28d9; }
+.stat .val { font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
+.stat .lbl { font-size: 12px; color: var(--ink-500); font-weight: 500; margin-top: 1px; }
+
+/* quick actions */
+.quick { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+.quick button {
+  border: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 13px 6px 11px; display: flex; flex-direction: column; align-items: center; gap: 7px;
+  cursor: pointer; box-shadow: var(--shadow-sm); transition: transform .12s ease;
+}
+.quick button:active { transform: scale(.95); }
+.quick .qic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--blue-50); color: var(--primary); }
+.quick span { font-size: 11.5px; font-weight: 600; color: var(--ink-700); }
+
+/* ---------- List rows ---------- */
+.list { display: flex; flex-direction: column; gap: 10px; }
+.row-item {
+  display: flex; align-items: center; gap: 13px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 13px 14px; cursor: pointer; box-shadow: var(--shadow-sm); transition: border-color .15s, transform .1s;
+}
+.row-item:active { transform: scale(.99); }
+.row-item:hover { border-color: #cdd7f3; }
+.row-thumb {
+  width: 44px; height: 44px; border-radius: 12px; flex: none; display: grid; place-items: center;
+  background: var(--blue-50); color: var(--primary); font-weight: 700; font-size: 15px;
+}
+.row-thumb.green { background: var(--success-bg); color: var(--success); }
+.row-main { flex: 1; min-width: 0; }
+.row-main .t { font-weight: 600; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-main .s { font-size: 12.5px; color: var(--ink-500); margin-top: 2px; }
+.row-end { text-align: right; flex: none; }
+.row-end .amt { font-weight: 700; font-size: 14.5px; }
+.row-end .meta { font-size: 11.5px; color: var(--ink-400); margin-top: 2px; }
+
+.badge { display: inline-flex; align-items:center; gap:5px; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.badge.paid { background: var(--success-bg); color: var(--success); }
+.badge.due  { background: var(--warn-bg); color: var(--warn); }
+.badge.partial { background: var(--blue-100); color: var(--primary); }
+
+/* ---------- Buttons / inputs ---------- */
+.btn {
+  width: 100%; border: none; cursor: pointer; border-radius: 14px; font-weight: 700; font-size: 15px;
+  padding: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font-family: inherit; transition: transform .12s ease, box-shadow .2s;
+}
+.btn:active { transform: scale(.985); }
+.btn-primary { background: var(--grad); color: #fff; box-shadow: var(--shadow-blue); }
+.btn-light { background: var(--blue-50); color: var(--primary); }
+.btn-ghost { background: var(--surface); color: var(--ink-700); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.btn-google { background: #fff; color: #1f2937; border: 1px solid #dfe3ea; box-shadow: var(--shadow-sm); }
+.btn-block { width: 100%; }
+.btn.sm { padding: 11px 16px; font-size: 13.5px; width: auto; border-radius: 12px; }
+
+.field { margin-bottom: 15px; }
+.field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-700); margin-bottom: 7px; }
+.input, .select, textarea.input {
+  width: 100%; border: 1.5px solid var(--line); border-radius: 13px; padding: 13px 14px;
+  font-size: 14.5px; font-family: inherit; color: var(--ink-900); background: var(--surface);
+  transition: border-color .15s, box-shadow .15s; outline: none;
+}
+.input:focus, .select:focus, textarea.input:focus { border-color: var(--blue-500); box-shadow: 0 0 0 4px rgba(59,102,240,.12); }
+.input::placeholder { color: var(--ink-400); }
+.input-group { position: relative; }
+.input-group .prefix { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-500); font-size: 14px; font-weight: 600; }
+.input-group .input { padding-left: 40px; }
+.help { font-size: 11.5px; color: var(--ink-400); margin-top: 6px; }
+
+/* ---------- Bottom nav ---------- */
+.tabbar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 70px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line); display: flex; align-items: stretch; z-index: 30;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar button {
+  flex: 1; border: none; background: none; cursor: pointer; color: var(--ink-400);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: inherit;
+}
+.tabbar button.active { color: var(--primary); }
+.tabbar button span { font-size: 10.5px; font-weight: 600; }
+.tabbar .fab-slot { flex: 1; position: relative; }
+.tabbar .fab {
+  position: absolute; left: 50%; top: -22px; transform: translateX(-50%);
+  width: 58px; height: 58px; border-radius: 20px; border: none; cursor: pointer;
+  background: var(--grad); color: #fff; display: grid; place-items: center;
+  box-shadow: var(--shadow-blue); transition: transform .15s;
+}
+.tabbar .fab:active { transform: translateX(-50%) scale(.92); }
+
+/* ---------- Login ---------- */
+.login {
+  flex: 1; background: var(--grad); color: #fff; display: flex; flex-direction: column;
+  padding: 0; position: relative; overflow: hidden;
+}
+.login::before { content:""; position:absolute; width:260px;height:260px;border-radius:50%; background:rgba(255,255,255,.08); top:-80px; left:-60px;}
+.login::after  { content:""; position:absolute; width:200px;height:200px;border-radius:50%; background:rgba(255,255,255,.07); bottom:120px; right:-60px;}
+.login .top { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px; text-align: center; position: relative; }
+.brand-logo {
+  width: 78px; height: 78px; border-radius: 24px; background: rgba(255,255,255,.16);
+  border: 1.5px solid rgba(255,255,255,.3); display: grid; place-items: center; margin-bottom: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+.login h1 { font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
+.login .tag { font-size: 14.5px; opacity: .9; margin-top: 8px; max-width: 260px; }
+.login .sheet {
+  background: var(--surface); color: var(--ink-900); border-radius: 28px 28px 0 0;
+  padding: 28px 22px calc(26px + env(safe-area-inset-bottom)); position: relative;
+}
+.login .sheet h2 { font-size: 19px; font-weight: 700; }
+.login .sheet p.muted { font-size: 13px; color: var(--ink-500); margin: 5px 0 20px; }
+.divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--ink-400); font-size: 12px; font-weight: 500; }
+.divider::before, .divider::after { content:""; flex:1; height:1px; background: var(--line); }
+.terms { font-size: 11.5px; color: var(--ink-400); text-align: center; margin-top: 18px; line-height: 1.6; }
+.terms a { color: var(--primary); text-decoration: none; }
+
+/* ---------- Create invoice line items ---------- */
+.li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 12px 13px; box-shadow: var(--shadow-sm); margin-bottom: 10px;
+}
+.li .li-top { display: flex; align-items: center; gap: 11px; }
+.li-thumb { width: 42px; height: 42px; flex: none; }
+.li .li-name { flex: 1; font-weight: 600; font-size: 14px; }
+.li .li-price { font-size: 12px; color: var(--ink-500); }
+.li .li-del { border: none; background: var(--danger-bg); color: var(--danger); width: 30px; height: 30px; border-radius: 9px; cursor: pointer; display: grid; place-items: center; }
+.stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 11px; overflow: hidden; }
+.stepper button { border: none; background: var(--blue-50); color: var(--primary); width: 34px; height: 34px; font-size: 18px; cursor: pointer; font-weight: 700; }
+.stepper input { width: 42px; text-align: center; border: none; font-size: 14px; font-weight: 700; outline: none; font-family: inherit; }
+.li-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.li-sub { font-weight: 700; font-size: 14px; }
+.li-disc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.li-disc-label { font-size: 12.5px; color: var(--ink-500); font-weight: 600; }
+.li-disc-input { width: 120px; flex: none; }
+.li-disc-input .input { padding-top: 9px; padding-bottom: 9px; font-size: 13.5px; }
+
+.summary-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; box-shadow: var(--shadow-sm); }
+.sum-row { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--ink-700); padding: 5px 0; }
+.sum-row.total { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 12px; font-size: 17px; font-weight: 800; color: var(--ink-900); }
+
+/* sticky footer bar */
+.footer-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 14px; z-index: 25;
+}
+.footer-bar .ft-total .l { font-size: 11.5px; color: var(--ink-500); font-weight: 500; }
+.footer-bar .ft-total .v { font-size: 19px; font-weight: 800; }
+
+/* chooser chips */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-label { font-size: 11.5px; font-weight: 700; color: var(--ink-400); text-transform: uppercase; letter-spacing: .5px; margin: 16px 2px 9px; }
+.chip {
+  border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 9px 15px;
+  font-size: 13px; font-weight: 600; color: var(--ink-700); cursor: pointer; transition: all .15s;
+}
+.chip.active { background: var(--blue-700); border-color: var(--blue-700); color: #fff; box-shadow: var(--shadow-blue); }
+
+/* product image thumb + inactive + toggle switch */
+.row-thumb.img { background-size: cover; background-position: center; color: transparent; }
+.row-item.is-inactive { opacity: .55; }
+.switch { position: relative; display: inline-block; width: 44px; height: 26px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch .sl { position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; transition: .2s; cursor: pointer; }
+.switch .sl::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.switch input:checked + .sl { background: var(--blue-700); }
+.switch input:checked + .sl::before { transform: translateX(18px); }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 13px; font-size: 13.5px; font-weight: 500; color: var(--ink-700); }
+
+/* onboarding business-type cards */
+.biz-opt {
+  display: flex; align-items: center; gap: 13px; padding: 15px 15px;
+  border: 1.5px solid var(--line); background: var(--surface); border-radius: var(--r-md);
+  margin-bottom: 11px; cursor: pointer; box-shadow: var(--shadow-sm); transition: all .15s;
+}
+.biz-opt:active { transform: scale(.99); }
+.biz-ic { width: 44px; height: 44px; border-radius: 13px; flex: none; display: grid; place-items: center; background: var(--blue-50); color: var(--primary); }
+.biz-main { flex: 1; min-width: 0; }
+.biz-t { font-weight: 700; font-size: 15px; }
+.biz-s { font-size: 12.5px; color: var(--ink-500); margin-top: 2px; }
+.biz-check { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; color: transparent; flex: none; transition: all .15s; }
+.biz-check .icon { width: 15px; height: 15px; }
+.biz-opt.active { border-color: var(--blue-700); background: var(--blue-50); box-shadow: 0 0 0 3px rgba(59,102,240,.1); }
+.biz-opt.active .biz-check { background: var(--blue-700); border-color: var(--blue-700); color: #fff; }
+.biz-opt.active .biz-ic { background: var(--blue-700); color: #fff; }
+
+/* payment option buttons (not tabs) */
+.pay-opts { display: flex; gap: 10px; }
+.pay-opt {
+  flex: 1; border: 1.5px solid var(--line); background: var(--surface); border-radius: 13px;
+  padding: 13px 6px; font-weight: 700; font-size: 13.5px; color: var(--ink-700); cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: all .15s; white-space: nowrap;
+}
+.pay-opt .icon { width: 17px; height: 17px; }
+.pay-opt.active { background: var(--blue-700); border-color: var(--blue-700); color: #fff; box-shadow: var(--shadow-blue); }
+
+/* ---------- 80mm thermal receipt ---------- */
+.receipt {
+  max-width: 320px; margin: 6px auto 0; background: #fff; color: #1a1a1a;
+  font-family: 'Courier New', ui-monospace, monospace; font-size: 12.5px; line-height: 1.55;
+  padding: 22px 20px; box-shadow: var(--shadow-md); position: relative;
+}
+.rc-perf { height: 10px; position: absolute; left: 0; right: 0; background:
+  radial-gradient(circle at 6px -2px, transparent 6px, #fff 6px) repeat-x; background-size: 12px 10px; }
+.rc-perf.top { top: -9px; transform: rotate(180deg); }
+.rc-perf.bottom { bottom: -9px; }
+.rc-center { text-align: center; }
+.rc-biz { font-size: 16px; font-weight: 700; letter-spacing: .3px; }
+.rc-sub { font-size: 11px; color: #555; }
+.rc-tag { font-size: 11px; letter-spacing: 2px; margin-top: 6px; color: #333; }
+.rc-hr { border-top: 1px solid #222; margin: 9px 0; }
+.rc-hr.dash { border-top: 1px dashed #999; }
+.rc-row { display: flex; justify-content: space-between; gap: 10px; }
+.rc-row > span:last-child { white-space: nowrap; }
+.rc-cols-head { font-weight: 700; font-size: 11px; letter-spacing: .5px; }
+.rc-cols-head .c2 { flex: 1; text-align: center; }
+.rc-item { margin: 5px 0; }
+.rc-item-name { font-weight: 700; }
+.rc-total { font-size: 15px; font-weight: 800; }
+.rc-status { font-weight: 800; letter-spacing: 1px; margin: 8px 0 4px; }
+.rc-thanks { font-style: italic; margin-top: 6px; }
+
+@media print {
+  body * { visibility: hidden; }
+  #receipt, #receipt * { visibility: visible; }
+  #receipt { position: absolute; left: 0; top: 0; box-shadow: none; margin: 0; }
+}
+
+/* segmented control */
+.segment { display: flex; background: var(--blue-50); border-radius: 13px; padding: 4px; gap: 4px; }
+.segment button { flex: 1; border: none; background: none; padding: 9px; border-radius: 10px; font-weight: 600; font-size: 13px; color: var(--ink-500); cursor: pointer; font-family: inherit; }
+.segment button.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+
+/* report bars */
+.bars { display: flex; align-items: flex-end; gap: 9px; height: 150px; padding: 8px 4px 0; }
+.bars .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; height: 100%; justify-content: flex-end; }
+.bars .bar { width: 100%; max-width: 26px; border-radius: 8px 8px 4px 4px; background: var(--grad); transition: height .5s ease; min-height: 4px; }
+.bars .bar.muted { background: var(--blue-100); }
+.bars .bl { font-size: 10.5px; color: var(--ink-400); font-weight: 600; }
+
+/* invoice detail */
+.inv-paper { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-md); overflow: hidden; }
+.inv-head { background: var(--grad); color: #fff; padding: 20px; }
+.inv-head .n { font-size: 13px; opacity: .85; }
+.inv-head .big { font-size: 24px; font-weight: 800; letter-spacing: -.4px; margin-top: 2px; }
+.inv-body { padding: 18px 18px 8px; }
+.kv { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
+.kv .k { color: var(--ink-500); }
+.kv .v { font-weight: 600; }
+.inv-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+.inv-table th { text-align: left; font-size: 11px; color: var(--ink-400); text-transform: uppercase; letter-spacing: .4px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.inv-table th.r, .inv-table td.r { text-align: right; }
+.inv-table td { padding: 11px 0; font-size: 13.5px; border-bottom: 1px solid #f1f3f9; }
+.inv-table td .pn { font-weight: 600; }
+.inv-table td .pq { font-size: 11.5px; color: var(--ink-400); }
+
+/* ---------- Admin portal ---------- */
+.screen.admin { background: #f0f2f8; }
+.admin-top { display: flex; align-items: center; justify-content: space-between; padding: 15px 18px; background: var(--blue-900); color: #fff; }
+.admin-brand { font-weight: 800; font-size: 17px; letter-spacing: -.2px; }
+.admin-brand span { font-weight: 400; opacity: .85; }
+.admin-exit { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.14); color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.admin-exit .icon { width: 15px; height: 15px; }
+.admin-tabs { display: flex; gap: 6px; padding: 10px 14px; background: var(--blue-800); }
+.admin-tabs button { flex: 1; border: none; background: rgba(255,255,255,.1); color: rgba(255,255,255,.8); font-weight: 600; font-size: 13px; padding: 9px; border-radius: 10px; cursor: pointer; font-family: inherit; }
+.admin-tabs button.active { background: #fff; color: var(--blue-800); }
+.adm-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 13px; margin-bottom: 11px; box-shadow: var(--shadow-sm); }
+.adm-card.is-inactive { opacity: .6; }
+.adm-head { display: flex; align-items: center; gap: 11px; }
+.adm-head .row-thumb { width: 42px; height: 42px; }
+.adm-main { flex: 1; min-width: 0; }
+.adm-name { font-weight: 700; font-size: 14.5px; }
+.adm-sub { font-size: 12px; color: var(--ink-500); margin-top: 2px; }
+.adm-price { font-weight: 700; font-size: 14px; }
+.adm-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.adm-tag { font-size: 11.5px; font-weight: 500; color: var(--ink-700); background: var(--blue-50); border-radius: 8px; padding: 5px 9px; }
+.adm-tag b { color: var(--ink-900); }
+.adm-desc { font-size: 12.5px; color: var(--ink-500); margin-top: 9px; line-height: 1.45; }
+.adm-row-actions { display: flex; align-items: center; gap: 7px; margin-top: 12px; }
+.mini-btn.danger { background: var(--danger-bg); border-color: #f6d4d4; color: var(--danger); }
+.adm-toolbar { display: flex; gap: 8px; }
+.adm-toolbar .btn { flex: 1; }
+.adm-links { display: flex; gap: 18px; margin-top: 10px; padding: 0 2px; }
+.adm-links a { font-size: 12.5px; color: var(--primary); font-weight: 600; cursor: pointer; }
+.adm-bulkbar { position: absolute; bottom: 0; left: 0; right: 0; z-index: 25; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; background: rgba(255,255,255,.97); backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 18px rgba(16,36,92,.08); }
+.adm-bulk-n { font-size: 12.5px; font-weight: 700; color: var(--ink-700); margin-right: auto; }
+.screen.admin .scroll { padding-bottom: 84px; }
+.vis-users { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 160px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.vis-user { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--ink-700); cursor: pointer; }
+.vis-user input { width: 17px; height: 17px; accent-color: var(--blue-700); }
+.offer-mini { width: 42px; height: 42px; border-radius: 11px; flex: none; display: grid; place-items: center; font-size: 22px; background-size: cover; background-position: center; }
+
+/* user's own product tag */
+.own-tag { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--primary); background: var(--blue-100); border-radius: 6px; padding: 2px 6px; vertical-align: middle; margin-left: 4px; }
+
+/* user catalog select-all bar */
+.uc-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.uc-bar #ucCount { font-size: 12.5px; font-weight: 600; color: var(--ink-500); }
+
+/* multi-select check box (product list) */
+.check-box { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; color: transparent; flex: none; transition: all .15s; }
+.check-box.on { background: var(--blue-700); border-color: var(--blue-700); color: #fff; }
+.row-item.sel { border-color: var(--blue-700); background: var(--blue-50); }
+
+/* shop detail summary stats */
+.shop-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.shop-stats > div { padding: 6px 4px; }
+.shop-stats > div + div { border-left: 1px solid var(--line); }
+.shop-stats .v { font-weight: 800; font-size: 16px; letter-spacing: -.3px; }
+.shop-stats .l { font-size: 11px; color: var(--ink-500); margin-top: 3px; font-weight: 500; }
+
+/* empty state */
+.empty { text-align: center; padding: 50px 30px; color: var(--ink-400); }
+.empty .ec { width: 76px; height: 76px; border-radius: 24px; background: var(--blue-50); color: var(--primary); display: grid; place-items: center; margin: 0 auto 16px; }
+.empty h3 { color: var(--ink-700); font-size: 16px; margin-bottom: 6px; }
+.empty p { font-size: 13px; line-height: 1.5; }
+
+/* settings list */
+.menu-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+.menu-item { display: flex; align-items: center; gap: 13px; padding: 15px 16px; cursor: pointer; border-bottom: 1px solid #f1f3f9; }
+.menu-item:last-child { border-bottom: none; }
+.menu-item:active { background: var(--blue-50); }
+.menu-item .mic { width: 36px; height: 36px; border-radius: 11px; background: var(--blue-50); color: var(--primary); display: grid; place-items: center; flex: none; }
+.menu-item .mt { flex: 1; }
+.menu-item .mt .a { font-weight: 600; font-size: 14.5px; }
+.menu-item .mt .b { font-size: 12px; color: var(--ink-500); }
+.menu-item.danger .mic { background: var(--danger-bg); color: var(--danger); }
+.menu-item.danger .a { color: var(--danger); }
+
+/* toast */
+.toast {
+  position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%) translateY(20px);
+  background: var(--ink-900); color: #fff; padding: 12px 18px; border-radius: 13px; font-size: 13.5px; font-weight: 600;
+  box-shadow: var(--shadow-lg); opacity: 0; transition: all .3s; z-index: 60; display: flex; align-items: center; gap: 9px; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast .ok { color: #4ade80; }
+
+/* share sheet */
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,.45); z-index: 50; display: flex; align-items: flex-end; animation: fade .2s ease; }
+.share-sheet { width: 100%; background: var(--surface); border-radius: 26px 26px 0 0; padding: 10px 18px calc(22px + env(safe-area-inset-bottom)); animation: pop .25s ease; }
+.sheet-handle { width: 42px; height: 5px; border-radius: 3px; background: var(--line); margin: 8px auto 16px; }
+.share-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px 8px; margin: 6px 0 8px; }
+.share-grid button { border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: inherit; }
+.share-grid .sg-ic { width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center; color: #fff; }
+.share-grid span { font-size: 11.5px; color: var(--ink-700); font-weight: 500; }
+
+/* ---------- Offers ---------- */
+.offer-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 16px; }
+.offer-banner { height: 132px; background-size: cover; background-position: center; display: grid; place-items: center; }
+.offer-emoji { font-size: 56px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
+.offer-badge {
+  position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+  background: rgba(255,255,255,.95); box-shadow: var(--shadow-sm); color: var(--ink-700);
+}
+.offer-badge .icon { width: 13px; height: 13px; }
+.offer-badge.active { background: var(--success); color: #fff; }
+.offer-badge.upcoming { background: var(--warn); color: #fff; }
+.offer-badge.ended { background: rgba(15,23,42,.6); color: #fff; }
+.offer-body { padding: 15px 16px 14px; }
+.offer-head { font-size: 17px; font-weight: 800; letter-spacing: -.3px; }
+.offer-desc { font-size: 13px; color: var(--ink-500); line-height: 1.5; margin-top: 5px; }
+.offer-dates { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-700); font-weight: 600; margin-top: 11px; }
+.offer-dates .icon { width: 15px; height: 15px; color: var(--primary); }
+.offer-actions { display: flex; gap: 8px; margin-top: 14px; }
+.offer-actions .ob {
+  border: none; cursor: pointer; border-radius: 11px; font-weight: 700; font-size: 13px; font-family: inherit;
+  padding: 11px 12px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+.offer-actions .wa { flex: 1; background: #25D366; color: #fff; }
+.offer-actions .ms { flex: 1; background: #0084FF; color: #fff; }
+.offer-actions .gh { background: var(--blue-50); color: var(--primary); width: 44px; flex: none; }
+
+.oshare-preview { height: 160px; border-radius: 16px; background-size: cover; background-position: center; display: grid; place-items: center; box-shadow: var(--shadow-md); }
+.oshare-cap { text-align: center; font-size: 12.5px; color: var(--ink-500); margin: 12px 0 4px; line-height: 1.5; }
+
+.img-picker { display: flex; align-items: center; justify-content: center; height: 110px; border-radius: 14px; border: 1.5px dashed #c3ccdf; background-size: cover; background-position: center; cursor: pointer; margin-bottom: 16px; overflow: hidden; }
+.img-hint { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #fff; background: rgba(15,23,42,.45); padding: 8px 14px; border-radius: 10px; }
+
+/* misc helpers */
+.muted { color: var(--ink-500); }
+.center { text-align: center; }
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-20{margin-top:20px}.mt-24{margin-top:24px}
+.row-flex { display: flex; gap: 12px; }
+.row-flex > * { flex: 1; }
+.pill-tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; }
+.fab-mini { position: absolute; right: 18px; bottom: 86px; width: 54px; height: 54px; border-radius: 18px; background: var(--grad); color:#fff; border:none; display:grid; place-items:center; box-shadow: var(--shadow-blue); cursor:pointer; z-index: 20; }
+.icon { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon.sm { width: 18px; height: 18px; }
+.icon.lg { width: 30px; height: 30px; }
+
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+  <div id="overlay-root"></div>
+  <script>
+/* ============================================================
+   BlueBill — FMCG Invoicing  |  app.js
+   Hash-router SPA. No build step. State persisted to localStorage.
+   ============================================================ */
+
+/* ---------- Icons (inline SVG) ---------- */
+const I = {
+  home:   '<svg class="icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+  doc:    '<svg class="icon" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>',
+  chart:  '<svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  grid:   '<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  plus:   '<svg class="icon lg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  back:   '<svg class="icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+  bell:   '<svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
+  shop:   '<svg class="icon" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg>',
+  box:    '<svg class="icon" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>',
+  user:   '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+  gear:   '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5l-.3 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.5 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 1.7 1l.3 2.5h5l.3-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5c.07-.33.1-.66.1-1z"/></svg>',
+  share:  '<svg class="icon sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  trash:  '<svg class="icon sm" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+  search: '<svg class="icon sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>',
+  chevR:  '<svg class="icon sm" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+  google: '<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.8-6.8C35.6 2.4 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.9 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.5 3-2.2 5.5-4.7 7.2l7.3 5.7c4.3-4 6.8-9.9 6.8-17.4z"/><path fill="#FBBC05" d="M10.4 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.7c-2 1.4-4.7 2.3-8.6 2.3-6.4 0-11.7-3.7-13.6-9.2l-7.9 6.1C6.4 42.6 14.6 48 24 48z"/></svg>',
+  check:  '<svg class="icon sm" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>',
+  edit:   '<svg class="icon sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  print:  '<svg class="icon sm" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+  logout: '<svg class="icon sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>',
+  tag:    '<svg class="icon" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.4-7.4A2 2 0 0 1 2.6 12V4.6A2 2 0 0 1 4.6 2.6H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 3z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+  clock:  '<svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  cal:    '<svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',
+  download:'<svg class="icon" viewBox="0 0 24 24" stroke="#fff"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>',
+  image:  '<svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
+};
+
+/* ---------- Districts (BD) ---------- */
+const DISTRICTS = ["Dhaka","Chattogram","Khulna","Rajshahi","Sylhet","Barishal","Rangpur","Mymensingh","Comilla","Gazipur","Narayanganj","Bogura","Jashore","Cox's Bazar","Dinajpur"];
+
+/* ---------- Business types ---------- */
+const BUSINESS_TYPES = [
+  { key: 'dealer',     label: 'Dealer / Distributor', desc: 'Supply goods to shops & retailers', icon: I.box },
+  { key: 'wholesaler', label: 'Wholesaler',           desc: 'Sell in bulk to other businesses', icon: I.box },
+  { key: 'retail',     label: 'Retail Shop',          desc: 'Sell directly to consumers',        icon: I.shop },
+  { key: 'showroom',   label: 'Showroom',             desc: 'Display & sell from a showroom',     icon: I.shop },
+  { key: 'other',      label: 'Other Business',       desc: 'Any other type of business',         icon: I.grid },
+];
+const SHOP_TERM_TYPES = ['dealer', 'wholesaler'];
+function entityTerm() { return SHOP_TERM_TYPES.includes(state.user.businessType) ? 'Shop' : 'Customer'; }
+function entityTermPlural() { return entityTerm() + 's'; }
+function bizLabel(key) { const b = BUSINESS_TYPES.find(x => x.key === key); return b ? b.label : '—'; }
+function isActive(p) { return p.active !== false; }
+function userId() { return state.user.id || 'u1'; }
+function productVisible(p, uid = userId()) { return !p.visibleTo || p.visibleTo === 'all' || (Array.isArray(p.visibleTo) && p.visibleTo.includes(uid)); }
+function catalogForUser() { return state.products.filter(p => isActive(p) && productVisible(p)); } // products this user is allowed to add
+function ownProducts() { return state.user.ownProducts || []; } // products the user created
+function myCatalogProducts() { return (state.user.myProducts || []).map(id => state.products.find(p => p.id === id)).filter(Boolean); } // catalog items added by the user
+function activeProducts() { return [...ownProducts().filter(isActive), ...myCatalogProducts().filter(p => isActive(p) && productVisible(p))]; } // everything usable in Create Invoice
+function prodThumb(p, extra = '') {
+  return p.img
+    ? `<div class="row-thumb img ${extra}" style="background-image:url('${p.img}')"></div>`
+    : `<div class="row-thumb green ${extra}">${I.box}</div>`;
+}
+
+/* ---------- Seed / state ---------- */
+const TK = '৳';
+const money = n => TK + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+
+const seed = {
+  user: { id: 'u1', name: 'Awlad Hossain', mobile: '01711-223344', district: 'Dhaka', business: 'Hossain Distribution', email: 'awlad@tallykhata.com', businessType: 'dealer', myProducts: ['p1', 'p2', 'p3'], ownProducts: [{ id: 'up1', name: 'Home-made Ghee 500g', brand: 'Local', sku: 'GHE-500', price: 650, unit: 'jar', stock: 20, img: '', active: true, own: true }] },
+  products: [
+    { id: 'p1', name: 'Pran Mango Juice 250ml', sku: 'JUC-250', price: 25, unit: 'pc', stock: 480, img: '', active: true, company: 'PRAN-RFL Group', brand: 'Pran', desc: 'Refreshing mango drink, 250ml pack.', visibleTo: 'all' },
+    { id: 'p2', name: 'Teer Soybean Oil 5L', sku: 'OIL-5L', price: 920, unit: 'btl', stock: 60, img: '', active: true, company: 'City Group', brand: 'Teer', desc: 'Fortified soybean oil, 5 litre bottle.', visibleTo: 'all' },
+    { id: 'p3', name: 'ACI Pure Salt 1kg', sku: 'SLT-1K', price: 38, unit: 'pkt', stock: 320, img: '', active: true, company: 'ACI Limited', brand: 'ACI Pure', desc: 'Iodised pure salt, 1kg packet.', visibleTo: 'all' },
+    { id: 'p4', name: 'Fresh Atta 2kg', sku: 'ATA-2K', price: 130, unit: 'pkt', stock: 150, img: '', active: true, company: 'Meghna Group', brand: 'Fresh', desc: 'Whole-wheat atta, 2kg packet.', visibleTo: 'all' },
+    { id: 'p5', name: 'Cocola Noodles (box)', sku: 'NDL-BX', price: 360, unit: 'box', stock: 90, img: '', active: true, company: 'Dekko Group', brand: 'Cocola', desc: 'Instant noodles, full box.', visibleTo: ['u2'] },
+    { id: 'p6', name: 'Igloo Ice Cream 1L', sku: 'ICE-1L', price: 280, unit: 'pc', stock: 40, img: '', active: false, company: 'Abul Khair Group', brand: 'Igloo', desc: 'Vanilla family pack, 1 litre.', visibleTo: 'all' },
+  ],
+  shops: [
+    { id: 's1', name: 'Karim General Store', owner: 'Karim Mia', mobile: '01812-110011', area: 'Mirpur 10, Dhaka' },
+    { id: 's2', name: 'Bismillah Traders', owner: 'Jamal Uddin', mobile: '01913-220022', area: 'Mohakhali, Dhaka' },
+    { id: 's3', name: 'New Friends Store', owner: 'Sumon', mobile: '01614-330033', area: 'Banani, Dhaka' },
+    { id: 's4', name: 'Al-Madina Mart', owner: 'Rofiq', mobile: '01715-440044', area: 'Uttara, Dhaka' },
+  ],
+  invoices: [
+    { id: 'INV-1042', shopId: 's1', date: '2026-06-18', time: '12:34', status: 'paid', items: [{ pid: 'p1', qty: 48, price: 25 }, { pid: 'p3', qty: 20, price: 38 }], discount: 40 },
+    { id: 'INV-1041', shopId: 's2', date: '2026-06-18', time: '11:10', status: 'due',  items: [{ pid: 'p2', qty: 6, price: 920 }], discount: 0 },
+    { id: 'INV-1040', shopId: 's3', date: '2026-06-17', time: '16:20', status: 'paid', items: [{ pid: 'p5', qty: 10, price: 360 }, { pid: 'p4', qty: 12, price: 130 }], discount: 100 },
+    { id: 'INV-1039', shopId: 's4', date: '2026-06-16', time: '14:05', status: 'paid', items: [{ pid: 'p6', qty: 8, price: 280 }], discount: 0 },
+    { id: 'INV-1038', shopId: 's1', date: '2026-06-15', time: '09:45', status: 'due',  items: [{ pid: 'p1', qty: 96, price: 25 }, { pid: 'p3', qty: 30, price: 38 }], discount: 0 },
+  ],
+  offers: [
+    { id: 'o1', emoji: '🥤', color: 'linear-gradient(135deg,#1e3a8a,#2563eb)', headline: 'Eid Mega Combo', desc: 'Buy 2 cartons of Pran Mango Juice, get 1 carton absolutely free. Limited stock — order today!', start: '2026-06-15', end: '2026-06-25', img: '', enabled: true },
+    { id: 'o2', emoji: '🛢️', color: 'linear-gradient(135deg,#0f766e,#10b981)', headline: 'Soybean Oil — Flat 10% Off', desc: 'Get 10% off on all Teer Soybean Oil 5L bottles for retailers ordering 10+ units.', start: '2026-06-10', end: '2026-06-20', img: '', enabled: true },
+    { id: 'o3', emoji: '🍜', color: 'linear-gradient(135deg,#b45309,#f59e0b)', headline: 'Noodles Stock Clearance', desc: 'Cocola Noodles box at special wholesale price. Clear out fast-moving stock.', start: '2026-06-01', end: '2026-06-12', img: '', enabled: true },
+    { id: 'o4', emoji: '🍦', color: 'linear-gradient(135deg,#6d28d9,#a855f7)', headline: 'Summer Ice Cream Bonanza', desc: 'Igloo 1L family pack combo offer launching soon. Pre-book now for best margins.', start: '2026-06-22', end: '2026-07-05', img: '', enabled: false },
+  ],
+  adminUsers: [
+    { id: 'u1', name: 'Awlad Hossain', mobile: '01711-223344', businessType: 'dealer', active: true, accounts: 12, invoices: 148 },
+    { id: 'u2', name: 'Rahim Wholesale', mobile: '01812-556677', businessType: 'wholesaler', active: true, accounts: 8, invoices: 96 },
+    { id: 'u3', name: 'Sadia Mart', mobile: '01913-889900', businessType: 'retail', active: true, accounts: 34, invoices: 210 },
+    { id: 'u4', name: 'Dhaka Showroom', mobile: '01515-112233', businessType: 'showroom', active: false, accounts: 5, invoices: 12 },
+    { id: 'u5', name: 'Karim Enterprise', mobile: '01616-445566', businessType: 'other', active: true, accounts: 9, invoices: 41 },
+    { id: 'u6', name: 'Nadia Distributions', mobile: '01717-998877', businessType: 'dealer', active: true, accounts: 21, invoices: 320 },
+  ],
+};
+
+const DB = {
+  load() {
+    const base = JSON.parse(JSON.stringify(seed));
+    try {
+      const raw = localStorage.getItem('bluebill');
+      if (raw) return Object.assign(base, JSON.parse(raw)); // overlay saved data; keep new seed keys (e.g. offers) if missing
+    } catch (e) {}
+    return base;
+  },
+  save() { localStorage.setItem('bluebill', JSON.stringify(state)); },
+};
+let state = DB.load();
+let session = { loggedIn: localStorage.getItem('bb_session') === '1' };
+const isOnboarded = () => localStorage.getItem('bb_onboarded') === '1';
+
+/* ---------- Helpers ---------- */
+const $ = sel => document.querySelector(sel);
+const app = () => document.getElementById('app');
+const initials = n => (n || '?').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+const shopById = id => state.shops.find(s => s.id === id) || { name: 'Unknown shop', area: '' };
+const prodById = id => (state.user.ownProducts || []).find(p => p.id === id) || state.products.find(p => p.id === id) || { name: 'Item', price: 0 };
+function invTotal(inv) {
+  const afterItemDisc = inv.items.reduce((s, it) => s + it.qty * it.price - (it.disc || 0), 0);
+  const taxable = Math.max(0, afterItemDisc - (inv.discount || 0));
+  const vat = Math.round(taxable * ((inv.vat || 0) / 100));
+  return taxable + vat;
+}
+function statusBadge(s) {
+  return s === 'paid' ? '<span class="badge paid">Paid</span>'
+    : s === 'partial' ? '<span class="badge partial">Partial</span>'
+    : '<span class="badge due">Due</span>';
+}
+function invDue(i) { const t = invTotal(i); const paid = i.status === 'paid' ? t : i.status === 'partial' ? (i.paid || 0) : 0; return Math.max(0, t - paid); }
+function invPaid(i) { const t = invTotal(i); return i.status === 'paid' ? t : i.status === 'partial' ? (i.paid || 0) : 0; }
+function shopStats(id) {
+  const invs = state.invoices.filter(i => i.shopId === id);
+  const monthSale = invs.filter(i => i.date.startsWith(TODAY.slice(0, 7))).reduce((s, i) => s + invTotal(i), 0);
+  const due = invs.reduce((s, i) => s + invDue(i), 0);
+  return { monthSale, due, count: invs.length };
+}
+function ninetyDaysAgo() { const d = new Date(TODAY); d.setDate(d.getDate() - 90); return d.toISOString().slice(0, 10); }
+const fmtDate = d => new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+const fmt12 = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${ap}`; };
+const fmtDateTime = inv => fmtDate(inv.date) + (inv.time ? ' ' + fmt12(inv.time) : '');
+const go = hash => { location.hash = hash; };
+
+function toast(msg, ok = true) {
+  const host = document.getElementById('overlay-root');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = (ok ? `<span class="ok">${I.check}</span>` : '') + `<span>${msg}</span>`;
+  host.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2200);
+}
+
+/* ---------- Tab bar ---------- */
+function tabbar(active) {
+  const tab = (key, hash, icon, label) =>
+    `<button class="${active === key ? 'active' : ''}" onclick="go('${hash}')">${icon}<span>${label}</span></button>`;
+  return `<nav class="tabbar">
+    ${tab('home', '#/home', I.home, 'Home')}
+    ${tab('invoices', '#/invoices', I.doc, 'Invoices')}
+    <div class="fab-slot"><button class="fab" onclick="go('#/create')">${I.plus}</button></div>
+    ${tab('reports', '#/reports', I.chart, 'Reports')}
+    ${tab('more', '#/more', I.grid, 'More')}
+  </nav>`;
+}
+
+function topbar(title, sub, opts = {}) {
+  const back = opts.back ? `<button class="back" onclick="${opts.back === true ? 'history.back()' : `go('${opts.back}')`}">${I.back}</button>` : '';
+  const action = opts.action ? `<button class="t-action" onclick="${opts.action.onclick}">${opts.action.label}</button>` : '';
+  return `<div class="topbar">${back}
+    <div><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div>
+    <div class="grow"></div>${action}</div>`;
+}
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+
+/* ---------- Login ---------- */
+function ScreenLogin() {
+  return `<div class="screen login">
+    <div class="top">
+      <div class="brand-logo">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
+      </div>
+      <h1>BlueBill</h1>
+      <div class="tag">Fast, simple invoicing for FMCG distributors & field sales</div>
+    </div>
+    <div class="sheet">
+      <h2>Welcome 👋</h2>
+      <p class="muted">Sign in to manage your business & invoices.</p>
+      <button class="btn btn-google" onclick="doLogin()">${I.google}<span>Continue with Google</span></button>
+      <div class="terms">We only use your Google account to sign you in.<br>By continuing you agree to our <a>Terms</a> & <a>Privacy Policy</a>.</div>
+    </div>
+  </div>`;
+}
+function doLogin() {
+  session.loggedIn = true;
+  localStorage.setItem('bb_session', '1');
+  if (isOnboarded()) { go('#/home'); setTimeout(() => toast('Signed in successfully'), 250); }
+  else { go('#/onboard-type'); }
+}
+
+/* ---------- Onboarding ---------- */
+function ScreenOnboardType() {
+  const opt = t => `<div class="biz-opt ${state.user.businessType === t.key ? 'active' : ''}" onclick="selectBizType('${t.key}')">
+      <span class="biz-ic">${t.icon}</span>
+      <div class="biz-main"><div class="biz-t">${t.label}</div><div class="biz-s">${t.desc}</div></div>
+      <span class="biz-check">${I.check}</span>
+    </div>`;
+  return `<div class="screen">
+    ${topbar('Get started', 'Step 1 of 2')}
+    <div class="scroll no-nav">
+      <h2 style="font-size:21px;font-weight:800;letter-spacing:-.3px">What type of business do you run?</h2>
+      <p class="muted" style="font-size:13.5px;margin-top:6px">This personalises your invoices and labels across the app.</p>
+      <div class="mt-20">${BUSINESS_TYPES.map(opt).join('')}</div>
+      <button class="btn btn-primary mt-12" onclick="go('#/onboard-profile')">Continue</button>
+    </div>
+  </div>`;
+}
+function selectBizType(key) { state.user.businessType = key; renderInto(ScreenOnboardType()); }
+
+function ScreenOnboardProfile() {
+  const u = state.user;
+  return `<div class="screen">
+    ${topbar('Your details', 'Step 2 of 2', { back: '#/onboard-type' })}
+    <div class="scroll no-nav">
+      <h2 style="font-size:21px;font-weight:800;letter-spacing:-.3px">Tell us about you</h2>
+      <p class="muted" style="font-size:13.5px;margin-top:6px">We'll show this on your invoices.</p>
+      <div class="field mt-20"><label>Full name</label><input class="input" id="ob_name" value="${u.name || ''}" placeholder="Your full name"></div>
+      <div class="field"><label>Mobile number</label>
+        <div class="input-group"><span class="prefix">+88</span><input class="input" id="ob_mobile" inputmode="numeric" value="${u.mobile || ''}" placeholder="01XXXXXXXXX"></div></div>
+      <div class="field"><label>Select District</label>
+        <select class="select" id="ob_district">${DISTRICTS.map(d => `<option ${d === u.district ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+      <button class="btn btn-primary mt-8" onclick="finishOnboarding()">Get started</button>
+    </div>
+  </div>`;
+}
+function finishOnboarding() {
+  const name = $('#ob_name').value.trim();
+  if (!name) return toast('Please enter your name', false);
+  state.user.name = name;
+  state.user.mobile = $('#ob_mobile').value.trim();
+  state.user.district = $('#ob_district').value;
+  DB.save();
+  localStorage.setItem('bb_onboarded', '1');
+  go('#/home');
+  setTimeout(() => toast('Welcome to BlueBill!'), 250);
+}
+
+/* ---------- Home / Dashboard ---------- */
+function ScreenHome() {
+  const today = TODAY;
+  const todays = state.invoices.filter(i => i.date === today);
+  const todaySales = todays.reduce((s, i) => s + invTotal(i), 0);
+  const due = state.invoices.filter(i => i.status === 'due').reduce((s, i) => s + invTotal(i), 0);
+  const recent = state.invoices.slice(0, 4);
+
+  const quick = (icon, label, hash) =>
+    `<button onclick="go('${hash}')"><span class="qic">${icon}</span><span>${label}</span></button>`;
+
+  return `<div class="screen">
+    <div class="hero">
+      <div class="row">
+        <div class="avatar">${initials(state.user.name)}</div>
+        <div><div class="greet">Good morning,</div><div class="name">${state.user.name.split(' ')[0]}</div></div>
+        <button class="bell" onclick="toast('No new notifications')">${I.bell}</button>
+      </div>
+    </div>
+    <div class="scroll">
+      <div class="stat-grid">
+        <div class="stat"><div class="ic g">${I.chart}</div><div class="val">${money(todaySales)}</div><div class="lbl">Today's sales</div></div>
+        <div class="stat"><div class="ic b">${I.doc}</div><div class="val">${todays.length}</div><div class="lbl">Invoices today</div></div>
+      </div>
+
+      <div class="section-title"><h2>Quick actions</h2></div>
+      <div class="quick">
+        ${quick(I.tag, 'Offers', '#/offers')}
+        ${quick(I.shop, entityTermPlural(), '#/shops')}
+        ${quick(I.box, 'Products', '#/products')}
+        ${quick(I.chart, 'Reports', '#/reports')}
+      </div>
+
+      <div class="section-title"><h2>Recent invoices</h2><a onclick="go('#/invoices')">See all</a></div>
+      <div class="list">${recent.map(invoiceRow).join('')}</div>
+    </div>
+    ${tabbar('home')}
+  </div>`;
+}
+
+function invoiceRow(inv) {
+  const shop = shopById(inv.shopId);
+  const badge = statusBadge(inv.status);
+  return `<div class="row-item" onclick="go('#/invoice/${inv.id}')">
+    <div class="row-thumb">${I.doc}</div>
+    <div class="row-main"><div class="t">${shop.name}</div><div class="s">${inv.id} · ${fmtDateTime(inv)}</div></div>
+    <div class="row-end"><div class="amt">${money(invTotal(inv))}</div><div class="meta">${badge}</div></div>
+  </div>`;
+}
+
+/* ---------- Invoice list ---------- */
+let invFilter = { q: '', status: 'all', range: 'all' };
+const pad2 = n => String(n).padStart(2, '0');
+const dateStr = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const timeStr = d => pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+const TODAY = dateStr(new Date()); // real current date
+
+function filteredInvoices() {
+  const q = invFilter.q.trim().toLowerCase();
+  return state.invoices.filter(i => {
+    if (invFilter.status !== 'all' && i.status !== invFilter.status) return false;
+    if (invFilter.range === 'today' && i.date !== TODAY) return false;
+    if (invFilter.range === 'week' && i.date < '2026-06-12') return false;
+    if (invFilter.range === 'month' && !i.date.startsWith('2026-06')) return false;
+    if (q && !(i.id.toLowerCase().includes(q) || shopById(i.shopId).name.toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+function invoiceListHTML() {
+  const items = filteredInvoices();
+  if (!items.length) return state.invoices.length
+    ? emptyState(I.search, 'No matches', 'Try a different filter or search term.')
+    : emptyState(I.doc, 'No invoices yet', 'Create your first invoice to get started.', 'Create invoice', '#/create');
+  const groups = {};
+  items.forEach(i => { (groups[i.date] = groups[i.date] || []).push(i); });
+  return Object.keys(groups).sort((a, b) => b.localeCompare(a)).map(d =>
+    `<div class="section-title" style="margin-top:18px"><h2 style="font-size:13px;color:var(--ink-500)">${fmtDate(d)}</h2></div>
+     <div class="list">${groups[d].map(invoiceRow).join('')}</div>`).join('');
+}
+function ScreenInvoices() {
+  const count = filteredInvoices().length;
+  const chip = (val, label, key) =>
+    `<button class="chip ${invFilter[key] === val ? 'active' : ''}" onclick="setInvFilter('${key}','${val}')">${label}</button>`;
+  return `<div class="screen">
+    ${topbar('Invoices', `${count} of ${state.invoices.length}`, { action: { label: '+ New', onclick: "go('#/create')" } })}
+    <div class="scroll">
+      <div class="input-group"><span class="prefix">${I.search}</span>
+        <input class="input" value="${invFilter.q}" placeholder="Search by shop or invoice no." oninput="invFilter.q=this.value;document.getElementById('invList').innerHTML=invoiceListHTML()" /></div>
+      <div class="filter-label">Status</div>
+      <div class="chips">
+        ${chip('all', 'All', 'status')}${chip('paid', 'Paid', 'status')}${chip('due', 'Due', 'status')}
+      </div>
+      <div class="filter-label">Date</div>
+      <div class="chips">
+        ${chip('all', 'All time', 'range')}${chip('today', 'Today', 'range')}${chip('week', 'This week', 'range')}${chip('month', 'This month', 'range')}
+      </div>
+      <div id="invList">${invoiceListHTML()}</div>
+    </div>
+    ${tabbar('invoices')}
+  </div>`;
+}
+function setInvFilter(key, val) { invFilter[key] = val; renderInto(ScreenInvoices()); }
+
+/* ---------- Invoice detail ---------- */
+function ScreenInvoiceDetail(id) {
+  const inv = state.invoices.find(i => i.id === id);
+  if (!inv) return `<div class="screen">${topbar('Invoice', '', { back: '#/invoices' })}<div class="scroll">${emptyState(I.doc, 'Not found', 'This invoice no longer exists.')}</div></div>`;
+  const shop = shopById(inv.shopId);
+  const sub = inv.items.reduce((s, it) => s + it.qty * it.price, 0);
+  const itemDisc = inv.items.reduce((s, it) => s + (it.disc || 0), 0);
+  const taxable = Math.max(0, sub - itemDisc - (inv.discount || 0));
+  const vatAmt = Math.round(taxable * ((inv.vat || 0) / 100));
+  const total = invTotal(inv);
+  const paid = inv.paid != null ? inv.paid : (inv.status === 'paid' ? total : 0);
+  const due = Math.max(0, total - paid);
+  const ret = Math.max(0, paid - total);
+  const badge = statusBadge(inv.status);
+
+  const u = state.user;
+  const rRow = (l, v, cls = '') => `<div class="rc-row ${cls}"><span>${l}</span><span>${v}</span></div>`;
+  return `<div class="screen">
+    ${topbar('Invoice', inv.id, { back: '#/invoices', action: { label: 'Edit', onclick: `editInvoice('${inv.id}')` } })}
+    <div class="scroll" style="background:#eceff6">
+      <div class="receipt" id="receipt">
+        <div class="rc-perf top"></div>
+        <div class="rc-center rc-biz">${u.business}</div>
+        <div class="rc-center rc-sub">${u.district}${u.mobile ? ' · ' + u.mobile : ''}</div>
+        <div class="rc-center rc-tag">CASH MEMO / INVOICE</div>
+        <div class="rc-hr"></div>
+        ${rRow('Invoice No', inv.id)}
+        ${rRow('Date', fmtDateTime(inv))}
+        ${rRow('Customer', shop.name)}
+        ${shop.area ? rRow('Address', shop.area) : ''}
+        ${shop.mobile ? rRow('Mobile', shop.mobile) : ''}
+        <div class="rc-hr dash"></div>
+        <div class="rc-row rc-cols-head"><span class="c1">ITEM</span><span class="c2">QTY×RATE</span><span class="c3">AMOUNT</span></div>
+        <div class="rc-hr dash"></div>
+        ${inv.items.map(it => { const p = prodById(it.pid); const net = it.qty * it.price - (it.disc || 0); return `
+          <div class="rc-item">
+            <div class="rc-item-name">${p.name}</div>
+            <div class="rc-row"><span>${it.qty} × ${money(it.price)}${it.disc ? '  (−' + money(it.disc) + ')' : ''}</span><span>${money(net)}</span></div>
+          </div>`; }).join('')}
+        <div class="rc-hr dash"></div>
+        ${rRow('Subtotal', money(sub))}
+        ${itemDisc ? rRow('Discount', '− ' + money(itemDisc)) : ''}
+        ${inv.vat ? rRow('VAT (' + inv.vat + '%)', '+ ' + money(vatAmt)) : ''}
+        <div class="rc-hr"></div>
+        ${rRow('TOTAL', money(total), 'rc-total')}
+        ${rRow('Paid', money(paid))}
+        ${ret > 0 ? rRow('Return', money(ret)) : rRow('Due', money(due))}
+        <div class="rc-hr dash"></div>
+        <div class="rc-center rc-status">${inv.status === 'paid' ? '✔ PAID' : inv.status === 'partial' ? '◑ PARTIALLY PAID' : '✖ DUE'}</div>
+        <div class="rc-center rc-thanks">Thank you for your business!</div>
+        <div class="rc-center rc-sub" style="margin-top:4px">Powered by BlueBill</div>
+        <div class="rc-perf bottom"></div>
+      </div>
+      <div class="row-flex" style="max-width:320px;margin:18px auto 8px">
+        <button class="btn btn-ghost" onclick="window.print()">${I.print} Print</button>
+        <button class="btn btn-primary" onclick="openShare('${inv.id}')">${I.share} Share</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Share sheet ---------- */
+function invoiceShareText(inv) {
+  const shop = shopById(inv.shopId);
+  return `*${state.user.business}*\n`
+    + `Invoice: ${inv.id}\n`
+    + `Date: ${fmtDateTime(inv)}\n`
+    + `Customer: ${shop.name}\n`
+    + `Total: ${money(invTotal(inv))}\n`
+    + `Status: ${inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}`;
+}
+function invoiceShareLink(inv) { return location.origin + location.pathname + '#/invoice/' + inv.id; }
+
+function shareTo(app, id) {
+  const inv = state.invoices.find(i => i.id === id);
+  const msg = invoiceShareText(inv);
+  const link = invoiceShareLink(inv);
+  const txt = encodeURIComponent(msg + '\n' + link);
+  closeShare();
+  const open = u => window.open(u, '_blank');
+  switch (app) {
+    case 'whatsapp': open('https://wa.me/?text=' + txt); break;
+    case 'telegram': open('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(msg)); break;
+    case 'messenger': open('fb-messenger://share?link=' + encodeURIComponent(link)); setTimeout(() => open('https://www.messenger.com/'), 400); break;
+    case 'sms': location.href = 'sms:?body=' + txt; break;
+    case 'email': location.href = 'mailto:?subject=' + encodeURIComponent('Invoice ' + inv.id) + '&body=' + txt; break;
+    case 'print': setTimeout(() => window.print(), 100); break;
+    case 'copy':
+      if (navigator.clipboard) navigator.clipboard.writeText(msg + '\n' + link).then(() => toast('Link copied')); else toast('Link copied');
+      return;
+    case 'more':
+      if (navigator.share) { navigator.share({ title: 'Invoice ' + inv.id, text: msg, url: link }).catch(() => {}); }
+      else toast('Sharing not supported here');
+      return;
+  }
+  toast('Opening ' + app.charAt(0).toUpperCase() + app.slice(1) + '…');
+}
+
+function openShare(id) {
+  const total = money(invTotal(state.invoices.find(i => i.id === id)));
+  const host = document.getElementById('overlay-root');
+  const opt = (app, color, label, icon) => `<button onclick="shareTo('${app}','${id}')"><span class="sg-ic" style="background:${color}">${icon}</span><span>${label}</span></button>`;
+  host.innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeShare()">
+    <div class="share-sheet">
+      <div class="sheet-handle"></div>
+      <div style="text-align:center;margin-bottom:6px"><div style="font-weight:700;font-size:16px">Share invoice ${id}</div><div class="muted" style="font-size:13px">Total ${total}</div></div>
+      <div class="share-grid">
+        ${opt('whatsapp', '#25D366', 'WhatsApp', whats())}
+        ${opt('messenger', '#0084FF', 'Messenger', msgr())}
+        ${opt('telegram', '#0088cc', 'Telegram', tel())}
+        ${opt('sms', '#1d4ed8', 'SMS', I.doc)}
+        ${opt('email', '#ea4335', 'Email', mail())}
+        ${opt('print', '#0f172a', 'Print / PDF', I.print)}
+        ${opt('copy', '#64748b', 'Copy link', link())}
+        ${opt('more', '#6d28d9', 'More', I.share)}
+      </div>
+      <button class="btn btn-ghost mt-12" onclick="closeShare()">Cancel</button>
+    </div></div>`;
+  function whats(){return '<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2a.4.4 0 0 0 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11 11 0 0 0 4.3 3.8c2.6 1 2.6.7 3.1.6a2.5 2.5 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3z"/></svg>';}
+  function msgr(){return '<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.3 2 2 6.2 2 11.7c0 2.9 1.2 5.4 3.1 7.1.2.1.3.4.3.6l.1 1.7c0 .5.6.9 1.1.7l1.9-.8c.2-.1.4-.1.6 0 .9.3 1.9.4 2.8.4 5.7 0 10-4.2 10-9.7S17.7 2 12 2zm6 7.5l-2.9 4.6c-.5.7-1.5.9-2.2.4l-2.3-1.7a.6.6 0 0 0-.7 0L6.8 15c-.4.3-.9-.2-.6-.6l2.9-4.6c.5-.7 1.5-.9 2.2-.4l2.3 1.7c.2.2.5.2.7 0l3.1-2.2c.4-.3.9.2.6.6z"/></svg>';}
+  function tel(){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M21.5 4.5L2.8 11.8c-.9.4-.9 1.1 0 1.4l4.7 1.5 1.8 5.5c.2.6.6.7 1.1.2l2.6-2.4 4.9 3.6c.6.4 1.2.2 1.4-.6l3.3-15c.2-.9-.4-1.3-1.1-1z"/></svg>';}
+  function mail(){return '<svg class="icon" viewBox="0 0 24 24" stroke="#fff"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';}
+  function link(){return '<svg class="icon" viewBox="0 0 24 24" stroke="#fff"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';}
+}
+function closeShare() { document.getElementById('overlay-root').innerHTML = ''; }
+
+/* ---------- Create invoice ---------- */
+let draft = { shopId: null, lines: [], vat: 0, payChoice: null, paid: null, editId: null };
+function ScreenCreate() {
+  draft = { shopId: null, lines: [], vat: 0, payChoice: null, paid: null, editId: null };
+  return renderCreate();
+}
+function editInvoice(id) { go('#/edit/' + id); }
+function ScreenEditInvoice(id) {
+  const inv = state.invoices.find(i => i.id === id);
+  if (!inv) { return `<div class="screen">${topbar('Edit invoice', '', { back: '#/invoices' })}<div class="scroll">${emptyState(I.doc, 'Not found', 'This invoice no longer exists.')}</div></div>`; }
+  const total = invTotal(inv);
+  draft = {
+    shopId: inv.shopId,
+    lines: inv.items.map(it => ({ pid: it.pid, qty: it.qty, disc: it.disc || 0 })),
+    vat: inv.vat || 0,
+    payChoice: inv.status === 'paid' ? 'full' : inv.status === 'partial' ? 'partial' : 'due',
+    paid: inv.status === 'paid' ? total : inv.status === 'partial' ? (inv.paid || 0) : 0,
+    editId: inv.id,
+  };
+  return renderCreate();
+}
+function calcDraft() {
+  const gross = draft.lines.reduce((s, l) => s + l.qty * prodById(l.pid).price, 0);
+  const itemDisc = draft.lines.reduce((s, l) => s + (l.qty > 0 ? (l.disc || 0) : 0), 0);
+  const taxable = Math.max(0, gross - itemDisc);
+  const vatAmt = Math.round(taxable * ((draft.vat || 0) / 100));
+  const total = taxable + vatAmt;
+  let paid; // the amount received
+  if (draft.payChoice === 'full') paid = total;
+  else if (draft.payChoice === 'due') paid = 0;
+  else if (draft.payChoice === 'partial') paid = Math.max(0, Number(draft.paid) || 0);
+  else paid = null; // nothing selected yet
+  const p = paid == null ? 0 : paid;
+  const due = Math.max(0, total - p);
+  const ret = Math.max(0, p - total);
+  const status = draft.payChoice == null ? null : (p >= total && total > 0 ? 'paid' : p <= 0 ? 'due' : 'partial');
+  return { gross, itemDisc, vatAmt, total, paid, due, ret, status };
+}
+function renderCreate() {
+  const c = calcDraft();
+  const editing = !!draft.editId;
+  return `<div class="screen">
+    ${topbar(editing ? 'Edit invoice' : 'Create invoice', editing ? draft.editId : 'New sale', { back: editing ? '#/invoice/' + draft.editId : '#/home' })}
+    <div class="scroll" style="padding-bottom:96px">
+      <div class="field"><label>${entityTerm()}</label>
+        <select class="select" onchange="onShopChange(this.value)">
+          <option value="" ${!draft.shopId ? 'selected' : ''} disabled>Select ${entityTerm().toLowerCase()}</option>
+          ${state.shops.map(s => `<option value="${s.id}" ${s.id === draft.shopId ? 'selected' : ''}>${s.name} — ${s.area}</option>`).join('')}
+          <option value="__add">＋ Add new ${entityTerm().toLowerCase()}</option>
+        </select>
+      </div>
+
+      <div class="section-title" style="margin-top:6px"><h2>Items</h2>
+        <div class="item-actions">
+          <button class="mini-btn" onclick="openProductPicker()">+ Add item</button>
+          <button class="mini-btn" onclick="openProductList()">List</button>
+        </div></div>
+      <div id="lines">${draft.lines.length ? draft.lines.map(lineCard).join('') : `<div class="empty" style="padding:30px"><div class="ec">${I.box}</div><p>No items added.<br>Tap “Add item” to begin.</p></div>`}</div>
+
+      <div class="field mt-16"><label>VAT (%)</label>
+        <input class="input" type="number" min="0" value="${draft.vat || ''}" oninput="draft.vat=Number(this.value||0);updateSummary()" placeholder="0" /></div>
+
+      <div class="field"><label>Payment status</label>
+        <div id="paySection">${paymentInner(c)}</div>
+      </div>
+
+      <div class="summary-card mt-8" id="summary">${summaryRows(c)}</div>
+    </div>
+    <div class="footer-bar">
+      <button class="btn btn-primary" style="flex:1" onclick="saveInvoice()">${editing ? 'Update invoice' : 'Save & Continue'}</button>
+    </div>
+  </div>`;
+}
+function paymentInner(c) {
+  const amtVal = c.paid == null ? '' : c.paid;
+  const opt = (key, label) => `<button id="btn-${key}" class="pay-opt ${draft.payChoice === key ? 'active' : ''}" onclick="setPayChoice('${key}')">${label}</button>`;
+  return `<div class="input-group"><span class="prefix">${TK}</span>
+      <input id="payAmount" class="input" type="number" min="0" value="${amtVal}" placeholder="Amount received" oninput="onPaidInput(this.value)" /></div>
+    <div class="pay-opts mt-8">${opt('partial', 'Partial')}${opt('full', 'Full Paid')}${opt('due', 'Due')}</div>`;
+}
+function summaryRows(c) {
+  const row = (l, v, sign = '') => `<div class="sum-row"><span>${l}</span><span>${sign}${money(v)}</span></div>`;
+  let h = row(`Subtotal (${draft.lines.length} items)`, c.gross);
+  if (c.itemDisc) h += row('Product discounts', c.itemDisc, '- ');
+  if (draft.vat) h += row(`VAT (${draft.vat}%)`, c.vatAmt, '+ ');
+  h += `<div class="sum-row total"><span>Total</span><span>${money(c.total)}</span></div>`;
+  if (c.status) {
+    h += `<div class="sum-row" style="color:var(--success);font-weight:600"><span>Paid</span><span>${money(c.paid || 0)}</span></div>`;
+    if (c.ret > 0) h += `<div class="sum-row" style="color:var(--primary);font-weight:700"><span>Return</span><span>${money(c.ret)}</span></div>`;
+    else h += `<div class="sum-row" style="color:var(--warn);font-weight:700"><span>Due</span><span>${money(c.due)}</span></div>`;
+  }
+  return h;
+}
+function lineCard(l, idx) {
+  const p = prodById(l.pid);
+  return `<div class="li">
+    <div class="li-top">
+      ${prodThumb(p, 'li-thumb')}
+      <div><div class="li-name">${p.name}</div><div class="li-price">${money(p.price)} / ${p.unit}</div></div>
+      <div style="flex:1"></div>
+      <button class="li-del" onclick="draft.lines.splice(${idx},1);renderInto(renderCreate())">${I.trash}</button>
+    </div>
+    <div class="li-row">
+      <div class="stepper">
+        <button onclick="changeQty(${idx},-1)">−</button>
+        <input id="qty-${idx}" value="${l.qty}" inputmode="numeric" onchange="setQty(${idx},this.value)" />
+        <button onclick="changeQty(${idx},1)">+</button>
+      </div>
+      <div class="li-sub" id="sub-${idx}">${money(l.qty * p.price)}</div>
+    </div>
+    <div class="li-disc-row">
+      <span class="li-disc-label">Product discount</span>
+      <div class="input-group li-disc-input"><span class="prefix">${TK}</span>
+        <input class="input" type="number" min="0" value="${l.disc || ''}" placeholder="0" oninput="setLineDisc(${idx},this.value)" /></div>
+    </div>
+  </div>`;
+}
+function refreshLine(idx) {
+  const l = draft.lines[idx], p = prodById(l.pid);
+  const qi = document.getElementById('qty-' + idx); if (qi) qi.value = l.qty;
+  const si = document.getElementById('sub-' + idx); if (si) si.textContent = money(l.qty * p.price);
+  updateSummary();
+}
+function changeQty(idx, d) { draft.lines[idx].qty = Math.max(0, draft.lines[idx].qty + d); refreshLine(idx); }
+function setQty(idx, v) { draft.lines[idx].qty = Math.max(0, parseInt(v) || 0); refreshLine(idx); }
+function setLineDisc(idx, v) { draft.lines[idx].disc = Math.max(0, Number(v) || 0); updateSummary(); }
+function setPayChoice(key) {
+  draft.payChoice = key;
+  const total = calcDraft().total;
+  if (key === 'full') draft.paid = total;
+  else if (key === 'due') draft.paid = 0;
+  // partial: keep whatever amount is there; let the user type
+  if ($('#paySection')) $('#paySection').innerHTML = paymentInner(calcDraft());
+  if (key === 'partial') { const a = $('#payAmount'); if (a) a.focus(); }
+  updateSummary();
+}
+function onPaidInput(v) {
+  if (v === '') { draft.paid = null; draft.payChoice = null; }
+  else {
+    const n = Math.max(0, Number(v) || 0);
+    draft.paid = n;
+    const total = calcDraft().total;
+    draft.payChoice = (n === total && total > 0) ? 'full' : n === 0 ? 'due' : 'partial';
+  }
+  ['partial', 'full', 'due'].forEach(k => { const b = $('#btn-' + k); if (b) b.classList.toggle('active', draft.payChoice === k); });
+  updateSummary();
+}
+function updateSummary() {
+  if ($('#summary')) $('#summary').innerHTML = summaryRows(calcDraft());
+  const amt = $('#payAmount');
+  if (amt && (draft.payChoice === 'full' || draft.payChoice === 'due')) {
+    const c = calcDraft(); draft.paid = c.paid; amt.value = c.paid;
+  }
+}
+function onShopChange(v) {
+  if (v === '__add') { renderInto(renderCreate()); openShopForm(null, ns => { draft.shopId = ns.id; renderInto(renderCreate()); }); return; }
+  draft.shopId = v;
+}
+function openProductPicker() {
+  const host = document.getElementById('overlay-root');
+  const list = activeProducts();
+  host.innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeShare()">
+    <div class="share-sheet" style="max-height:78%;overflow-y:auto">
+      <div class="sheet-handle"></div>
+      <div style="font-weight:700;font-size:16px;margin-bottom:4px">Add product</div>
+      <div class="input-group mt-12"><span class="prefix">${I.search}</span><input class="input" placeholder="Search products" oninput="pickFilter(this.value)" autofocus></div>
+      <div id="pickList" class="list mt-16">${list.length ? list.map(pickRow).join('') : '<p class="muted center mt-16">No active products</p>'}</div>
+    </div></div>`;
+}
+function pickRow(p) {
+  return `<div class="row-item" onclick="addLine('${p.id}')">
+    ${prodThumb(p)}
+    <div class="row-main"><div class="t">${p.name}</div><div class="s">${money(p.price)} / ${p.unit} · Stock ${p.stock}</div></div>
+    <div class="row-end">${I.plus.replace('lg','sm')}</div></div>`;
+}
+function pickFilter(q) {
+  q = q.toLowerCase();
+  const m = activeProducts().filter(p => p.name.toLowerCase().includes(q));
+  $('#pickList').innerHTML = m.length ? m.map(pickRow).join('') : `<p class="muted center mt-16">No products</p>`;
+}
+function addLine(pid) {
+  const ex = draft.lines.find(l => l.pid === pid);
+  if (ex) ex.qty++; else draft.lines.push({ pid, qty: 1 });
+  closeShare();
+  renderInto(renderCreate());
+  toast('Item added');
+}
+/* Product list: search, multi-select, bulk add */
+let plSelected = new Set();
+let plQuery = '';
+function openProductList() {
+  plSelected = new Set(draft.lines.map(l => l.pid));
+  plQuery = '';
+  const host = document.getElementById('overlay-root');
+  host.innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeShare()">
+    <div class="share-sheet" style="max-height:88%;display:flex;flex-direction:column">
+      <div class="sheet-handle"></div>
+      <div style="font-weight:700;font-size:16px">Add products</div>
+      <div class="muted" style="font-size:12.5px;margin:3px 0 10px">Search and select multiple products to add in bulk.</div>
+      <div class="input-group"><span class="prefix">${I.search}</span><input class="input" placeholder="Search products" oninput="plFilter(this.value)" autofocus></div>
+      <div id="plList" class="list" style="flex:1;overflow-y:auto;margin-top:12px">${plRows()}</div>
+      <button class="btn btn-primary mt-12" id="plAddBtn" onclick="addProductListSelection()">${plAddLabel()}</button>
+    </div></div>`;
+}
+function plRows() {
+  const q = plQuery.toLowerCase();
+  const items = activeProducts().filter(p => p.name.toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q));
+  if (!items.length) return '<p class="muted center mt-16">No products found</p>';
+  return items.map(p => {
+    const sel = plSelected.has(p.id);
+    return `<div class="row-item ${sel ? 'sel' : ''}" onclick="plToggle('${p.id}')">
+      ${prodThumb(p)}
+      <div class="row-main"><div class="t">${p.name}</div><div class="s">${money(p.price)} / ${p.unit}</div></div>
+      <span class="check-box ${sel ? 'on' : ''}">${sel ? I.check : ''}</span>
+    </div>`;
+  }).join('');
+}
+function plAddLabel() { const n = plSelected.size; return n ? `Add ${n} product${n > 1 ? 's' : ''}` : 'Add products'; }
+function plFilter(q) { plQuery = q; const el = $('#plList'); if (el) el.innerHTML = plRows(); }
+function plToggle(id) {
+  if (plSelected.has(id)) plSelected.delete(id); else plSelected.add(id);
+  const el = $('#plList'); if (el) el.innerHTML = plRows();
+  const b = $('#plAddBtn'); if (b) b.textContent = plAddLabel();
+}
+function addProductListSelection() {
+  activeProducts().forEach(p => {
+    const inDraft = draft.lines.find(l => l.pid === p.id);
+    if (plSelected.has(p.id)) { if (!inDraft) draft.lines.push({ pid: p.id, qty: 0 }); }
+    else if (inDraft) draft.lines = draft.lines.filter(l => l.pid !== p.id);
+  });
+  closeShare();
+  renderInto(renderCreate());
+  toast('Products updated');
+}
+function saveInvoice() {
+  if (!draft.shopId) return toast('Please select a shop', false);
+  const valid = draft.lines.filter(l => l.qty > 0);
+  if (!valid.length) return toast('Add at least one item with quantity', false);
+  if (!draft.payChoice) return toast('Select payment status', false);
+  const c = calcDraft();
+  const items = valid.map(l => ({ pid: l.pid, qty: l.qty, price: prodById(l.pid).price, disc: l.disc || 0 }));
+
+  if (draft.editId) {
+    const inv = state.invoices.find(i => i.id === draft.editId);
+    if (inv) {
+      inv.shopId = draft.shopId;
+      inv.items = items;
+      inv.vat = draft.vat || 0;
+      inv.status = c.status;
+      inv.paid = c.paid == null ? 0 : c.paid;
+      DB.save();
+      const id = inv.id;
+      go('#/invoice/' + id);
+      setTimeout(() => toast('Invoice ' + id + ' updated'), 250);
+      return;
+    }
+  }
+
+  const nums = state.invoices.map(i => parseInt((i.id.match(/INV-(\d+)/) || [])[1])).filter(n => !isNaN(n));
+  const num = 'INV-' + ((nums.length ? Math.max(...nums) : 1042) + 1);
+  const n = new Date();
+  const inv = { id: num, shopId: draft.shopId, date: dateStr(n), time: timeStr(n), status: c.status,
+    items, vat: draft.vat || 0, paid: c.paid == null ? 0 : c.paid };
+  state.invoices.unshift(inv);
+  DB.save();
+  go('#/invoice/' + num);
+  setTimeout(() => toast('Invoice ' + num + ' created'), 250);
+}
+
+/* ---------- Reports ---------- */
+let reportRange = 'daily';
+function ScreenReports() {
+  const data = reportData(reportRange);
+  const peak = Math.max(...data.bars.map(b => b.v), 1);
+  return `<div class="screen">
+    ${topbar('Reports', 'Sales overview')}
+    <div class="scroll">
+      <div class="segment">
+        ${['daily','weekly','monthly'].map(r => `<button class="${reportRange===r?'active':''}" onclick="reportRange='${r}';renderInto(ScreenReports())">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')}
+      </div>
+
+      <div class="card mt-16" style="padding:16px">
+        <div class="muted" style="font-size:12.5px;font-weight:600">${data.label}</div>
+        <div style="font-size:28px;font-weight:800;letter-spacing:-.6px;margin-top:2px">${money(data.total)}</div>
+        <div style="font-size:12.5px;color:var(--success);font-weight:600;margin-top:2px">▲ ${data.change}% vs previous</div>
+        <div class="bars">${data.bars.map(b => `<div class="bar-wrap"><div class="bar ${b.v===peak?'':'muted'}" style="height:${Math.max(6,(b.v/peak)*100)}%"></div><div class="bl">${b.l}</div></div>`).join('')}</div>
+      </div>
+
+      <div class="stat-grid" style="margin-top:14px;position:static">
+        <div class="stat"><div class="ic b">${I.doc}</div><div class="val">${data.count}</div><div class="lbl">Invoices</div></div>
+        <div class="stat"><div class="ic g">${I.chart}</div><div class="val">${money(data.avg)}</div><div class="lbl">Avg / invoice</div></div>
+      </div>
+
+      <div class="section-title"><h2>Top products</h2></div>
+      <div class="list">
+        ${data.top.map((t, i) => `<div class="row-item">
+          <div class="row-thumb">${i + 1}</div>
+          <div class="row-main"><div class="t">${t.name}</div><div class="s">${t.qty} units sold</div></div>
+          <div class="row-end"><div class="amt">${money(t.rev)}</div></div></div>`).join('')}
+      </div>
+    </div>
+    ${tabbar('reports')}
+  </div>`;
+}
+function reportData(range) {
+  // Derived demo figures (deterministic)
+  const labels = {
+    daily:   { label: 'Today · 18 Jun 2026', bars: ['9a','11a','1p','3p','5p','7p'], base: [1200, 2400, 1800, 3200, 2600, 1500] },
+    weekly:  { label: 'This week', bars: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], base: [8200, 6400, 9100, 7300, 11200, 13400, 4200] },
+    monthly: { label: 'This month · June', bars: ['W1','W2','W3','W4'], base: [42000, 51000, 47500, 58000] },
+  }[range];
+  const bars = labels.bars.map((l, i) => ({ l, v: labels.base[i] }));
+  const total = bars.reduce((s, b) => s + b.v, 0);
+  const count = { daily: 5, weekly: 23, monthly: 96 }[range];
+  const top = [
+    { name: 'Pran Mango Juice 250ml', qty: 540, rev: 13500 },
+    { name: 'Teer Soybean Oil 5L', qty: 62, rev: 57040 },
+    { name: 'Cocola Noodles (box)', qty: 84, rev: 30240 },
+  ];
+  return { label: labels.label, bars, total, count, avg: Math.round(total / count), change: { daily: 12, weekly: 8, monthly: 15 }[range], top };
+}
+
+/* ---------- Offers ---------- */
+let offerFilter = { status: 'all', month: 'all' };
+function dayDiff(a, b) { return Math.round((new Date(a) - new Date(b)) / 86400000); }
+function offerStatus(o) {
+  if (TODAY < o.start) return 'upcoming';
+  if (TODAY > o.end) return 'ended';
+  return 'active';
+}
+function daysLeftLabel(o) {
+  const st = offerStatus(o);
+  if (st === 'upcoming') { const d = dayDiff(o.start, TODAY); return `Starts in ${d} day${d > 1 ? 's' : ''}`; }
+  if (st === 'ended') return 'Ended';
+  const d = dayDiff(o.end, TODAY);
+  return d <= 0 ? 'Last day' : `${d} day${d > 1 ? 's' : ''} left`;
+}
+function offerMonths() {
+  const set = new Set();
+  state.offers.forEach(o => { set.add(o.start.slice(0, 7)); set.add(o.end.slice(0, 7)); });
+  return [...set].sort();
+}
+function monthLabel(ym) { const [y, m] = ym.split('-'); return new Date(y, m - 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }); }
+function filteredOffers() {
+  return state.offers.filter(o => {
+    if (o.enabled === false) return false; // admin-disabled offers are hidden from users
+    if (offerFilter.status === 'active' && offerStatus(o) !== 'active') return false;
+    if (offerFilter.status === 'inactive' && offerStatus(o) === 'active') return false;
+    if (offerFilter.month !== 'all' && !(o.start.slice(0, 7) === offerFilter.month || o.end.slice(0, 7) === offerFilter.month)) return false;
+    return true;
+  });
+}
+function offerDateRange(o) {
+  const s = new Date(o.start), e = new Date(o.end);
+  const sameYear = s.getFullYear() === e.getFullYear();
+  const f = (d, withYear) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', ...(withYear ? { year: 'numeric' } : {}) });
+  return `${f(s, !sameYear)} – ${f(e, true)}`;
+}
+function offerCard(o) {
+  const st = offerStatus(o);
+  const badgeCls = st === 'active' ? 'active' : st === 'upcoming' ? 'upcoming' : 'ended';
+  const banner = o.img
+    ? `<div class="offer-banner" style="background-image:url('${o.img}')"></div>`
+    : `<div class="offer-banner" style="background:${o.color}"><span class="offer-emoji">${o.emoji || '🎁'}</span></div>`;
+  return `<div class="offer-card">
+    ${banner}
+    <span class="offer-badge ${badgeCls}">${I.clock}${daysLeftLabel(o)}</span>
+    <div class="offer-body">
+      <div class="offer-head">${o.headline}</div>
+      <div class="offer-desc">${o.desc}</div>
+      <div class="offer-dates">${I.cal}<span>${offerDateRange(o)}</span></div>
+      <div class="offer-actions">
+        <button class="ob wa" onclick="shareOffer('${o.id}','WhatsApp')">${waMini()}WhatsApp</button>
+        <button class="ob ms" onclick="shareOffer('${o.id}','Messenger')">${msMini()}Messenger</button>
+      </div>
+    </div>
+  </div>`;
+}
+function waMini() { return '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm4.4 12c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2a.4.4 0 0 0 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11 11 0 0 0 4.3 3.8c2.6 1 2.6.7 3.1.6a2.5 2.5 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3z"/></svg>'; }
+function msMini() { return '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.3 2 2 6.2 2 11.7c0 2.9 1.2 5.4 3.1 7.1.2.1.3.4.3.6l.1 1.7c0 .5.6.9 1.1.7l1.9-.8c.2-.1.4-.1.6 0 .9.3 1.9.4 2.8.4 5.7 0 10-4.2 10-9.7S17.7 2 12 2zm6 7.5l-2.9 4.6c-.5.7-1.5.9-2.2.4l-2.3-1.7a.6.6 0 0 0-.7 0L6.8 15c-.4.3-.9-.2-.6-.6l2.9-4.6c.5-.7 1.5-.9 2.2-.4l2.3 1.7c.2.2.5.2.7 0l3.1-2.2c.4-.3.9.2.6.6z"/></svg>'; }
+function ScreenOffers() {
+  const list = filteredOffers();
+  const chip = (val, label, key) =>
+    `<button class="chip ${offerFilter[key] === val ? 'active' : ''}" onclick="setOfferFilter('${key}','${val}')">${label}</button>`;
+  const monthChips = ['all', ...offerMonths()].map(m =>
+    `<button class="chip ${offerFilter.month === m ? 'active' : ''}" onclick="setOfferFilter('month','${m}')">${m === 'all' ? 'All months' : monthLabel(m)}</button>`).join('');
+  const body = list.length ? list.map(offerCard).join('')
+    : emptyState(I.tag, 'No offers', 'No offers available right now. Check back soon.');
+  return `<div class="screen">
+    ${topbar('Offers', `${list.length} available`, { back: '#/home' })}
+    <div class="scroll">
+      <div class="filter-label">Status</div>
+      <div class="chips">${chip('all', 'All', 'status')}${chip('active', 'Active', 'status')}${chip('inactive', 'Inactive', 'status')}</div>
+      <div class="filter-label">Month</div>
+      <div class="chips" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px">${monthChips}</div>
+      <div class="mt-16">${body}</div>
+    </div>
+  </div>`;
+}
+function setOfferFilter(key, val) { offerFilter[key] = val; renderInto(ScreenOffers()); }
+
+function shareOffer(id, via) {
+  const o = state.offers.find(x => x.id === id);
+  const host = document.getElementById('overlay-root');
+  const preview = o.img
+    ? `<div class="oshare-preview" style="background-image:url('${o.img}')"></div>`
+    : `<div class="oshare-preview" style="background:${o.color}"><span style="font-size:46px">${o.emoji || '🎁'}</span></div>`;
+  host.innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeShare()">
+    <div class="share-sheet">
+      <div class="sheet-handle"></div>
+      <div style="text-align:center;margin-bottom:12px"><div style="font-weight:700;font-size:16px">Share as photo card</div><div class="muted" style="font-size:13px">${o.headline}</div></div>
+      ${preview}
+      <div class="oshare-cap">“${o.headline}” — ${daysLeftLabel(o)} · ${offerDateRange(o)}</div>
+      <div class="share-grid" style="grid-template-columns:repeat(4,1fr)">
+        <button onclick="shareOfferTo('whatsapp','${o.id}')"><span class="sg-ic" style="background:#25D366">${waMini2()}</span><span>WhatsApp</span></button>
+        <button onclick="shareOfferTo('messenger','${o.id}')"><span class="sg-ic" style="background:#0084FF">${msMini2()}</span><span>Messenger</span></button>
+        <button onclick="shareOfferTo('save','${o.id}')"><span class="sg-ic" style="background:#0f172a">${I.download}</span><span>Save photo</span></button>
+        <button onclick="shareOfferTo('copy','${o.id}')"><span class="sg-ic" style="background:#64748b">${I.share.replace('icon sm','icon')}</span><span>Copy link</span></button>
+      </div>
+      <button class="btn btn-ghost mt-8" onclick="closeShare()">Cancel</button>
+    </div></div>`;
+  function waMini2() { return waMini().replace('width="17" height="17"', 'width="26" height="26"').replace('fill="currentColor"', 'fill="#fff"'); }
+  function msMini2() { return msMini().replace('width="17" height="17"', 'width="26" height="26"').replace('fill="currentColor"', 'fill="#fff"'); }
+}
+
+function shareOfferTo(app, id) {
+  const o = state.offers.find(x => x.id === id);
+  const link = location.origin + location.pathname + '#/offers';
+  const msg = `🎁 *${o.headline}*\n${o.desc}\n${daysLeftLabel(o)} · ${offerDateRange(o)}\n— ${state.user.business}`;
+  const txt = encodeURIComponent(msg + '\n' + link);
+  closeShare();
+  switch (app) {
+    case 'whatsapp': window.open('https://wa.me/?text=' + txt, '_blank'); toast('Opening WhatsApp…'); break;
+    case 'messenger': window.open('fb-messenger://share?link=' + encodeURIComponent(link), '_blank'); setTimeout(() => window.open('https://www.messenger.com/', '_blank'), 400); toast('Opening Messenger…'); break;
+    case 'save':
+      if (o.img) { const a = document.createElement('a'); a.href = o.img; a.download = o.headline.replace(/\s+/g, '-') + '.png'; a.click(); toast('Photo card saved'); }
+      else toast('Add an image to save as photo', false);
+      break;
+    case 'copy':
+      if (navigator.clipboard) navigator.clipboard.writeText(msg + '\n' + link).then(() => toast('Link copied')); else toast('Link copied');
+      break;
+  }
+}
+function openOfferForm(o) {
+  const host = document.getElementById('overlay-root');
+  const d = o || { emoji: '🎁', color: 'linear-gradient(135deg,#1e3a8a,#2563eb)', headline: '', desc: '', start: TODAY, end: TODAY, img: '' };
+  window._offerImg = d.img || '';
+  const preview = d.img
+    ? `style="background-image:url('${d.img}')"`
+    : `style="background:${d.color}"`;
+  host.innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeShare()">
+    <div class="share-sheet" style="max-height:88%;overflow-y:auto">
+      <div class="sheet-handle"></div>
+      <div style="font-weight:700;font-size:17px;margin-bottom:14px">${o ? 'Edit' : 'New'} offer</div>
+      <label class="img-picker" id="imgPrev" ${preview}>
+        <input type="file" accept="image/*" style="display:none" onchange="readOfferImg(this)">
+        <span class="img-hint">${I.image} ${d.img ? 'Change image' : 'Add image (optional)'}</span>
+      </label>
+      <div class="field"><label>Headline</label><input class="input" id="of_head" value="${d.headline}" placeholder="e.g. Eid Mega Combo"></div>
+      <div class="field"><label>Description</label><textarea class="input" id="of_desc" rows="3" placeholder="Describe the offer">${d.desc}</textarea></div>
+      <div class="row-flex">
+        <div class="field"><label>Start date</label><input class="input" id="of_start" type="date" value="${d.start}"></div>
+        <div class="field"><label>End date</label><input class="input" id="of_end" type="date" value="${d.end}"></div>
+      </div>
+      <button class="btn btn-primary" onclick="saveOffer('${o ? o.id : ''}')">${o ? 'Update' : 'Create'} offer</button>
+      ${o ? `<button class="btn btn-ghost mt-8" style="color:var(--danger)" onclick="deleteOffer('${o.id}')">${I.trash} Delete offer</button>` : ''}
+    </div></div>`;
+}
+function readOfferImg(input) {
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => { window._offerImg = e.target.result; const p = $('#imgPrev'); p.style.backgroundImage = `url('${e.target.result}')`; p.querySelector('.img-hint').innerHTML = I.image + ' Change image'; };
+  r.readAsDataURL(f);
+}
+function saveOffer(id) {
+  const headline = $('#of_head').value.trim();
+  if (!headline) return toast('Enter a headline', false);
+  const start = $('#of_start').value, end = $('#of_end').value;
+  if (end < start) return toast('End date is before start date', false);
+  const data = { headline, desc: $('#of_desc').value.trim(), start, end, img: window._offerImg || '' };
+  if (id) Object.assign(state.offers.find(o => o.id === id), data);
+  else state.offers.unshift({ id: 'o' + Date.now(), emoji: '🎁', color: 'linear-gradient(135deg,#1e3a8a,#2563eb)', enabled: true, ...data });
+  DB.save(); closeShare(); rerenderOffers(); toast(id ? 'Offer updated' : 'Offer created');
+}
+function deleteOffer(id) {
+  state.offers = state.offers.filter(o => o.id !== id);
+  DB.save(); closeShare(); rerenderOffers(); toast('Offer deleted');
+}
+function rerenderOffers() { renderInto(location.hash.startsWith('#/admin') ? ScreenAdminOffers() : ScreenOffers()); }
+
+/* ---------- More (menu) ---------- */
+function ScreenMore() {
+  const m = (icon, a, b, hash, danger) =>
+    `<div class="menu-item ${danger ? 'danger' : ''}" onclick="${danger ? "logout()" : `go('${hash}')`}">
+      <span class="mic">${icon}</span><div class="mt"><div class="a">${a}</div><div class="b">${b}</div></div>${danger ? '' : I.chevR}</div>`;
+  return `<div class="screen">
+    <div class="hero">
+      <div class="row">
+        <div class="avatar">${initials(state.user.name)}</div>
+        <div><div class="name">${state.user.name}</div><div class="greet">${state.user.business}</div></div>
+      </div>
+    </div>
+    <div class="scroll">
+      <div class="menu-card">
+        ${m(I.user, 'Profile', 'Name, mobile, district', '#/profile')}
+        ${m(I.tag, 'Offers', `${state.offers.length} offers`, '#/offers')}
+        ${m(I.shop, entityTermPlural(), `${state.shops.length} ${entityTermPlural().toLowerCase()}`, '#/shops')}
+        ${m(I.box, 'Products', `${state.products.length} products`, '#/products')}
+        ${m(I.gear, 'Settings', 'Business, preferences', '#/settings')}
+      </div>
+      <div class="menu-card mt-16">
+        ${m(I.doc, 'Help & support', 'FAQs, contact us', '#/settings')}
+        ${m(I.logout, 'Log out', 'Sign out of this account', '', true)}
+      </div>
+      <p class="center muted mt-20" style="font-size:12px">BlueBill v1.0 · Made for FMCG distributors</p>
+    </div>
+    ${tabbar('more')}
+  </div>`;
+}
+function logout() {
+  session.loggedIn = false;
+  localStorage.removeItem('bb_session');
+  go('#/login');
+  setTimeout(() => toast('Logged out'), 200);
+}
+
+/* ---------- Profile ---------- */
+function ScreenProfile() {
+  const u = state.user;
+  return `<div class="screen">
+    ${topbar('Profile', 'Your account', { back: '#/more' })}
+    <div class="scroll no-nav">
+      <div class="center" style="margin:6px 0 22px">
+        <div class="avatar" style="width:84px;height:84px;border-radius:26px;margin:0 auto;font-size:30px;background:var(--grad);border:none;box-shadow:var(--shadow-blue)">${initials(u.name)}</div>
+        <div style="font-weight:700;font-size:18px;margin-top:12px">${u.name}</div>
+        <div class="muted" style="font-size:13px">${u.email}</div>
+      </div>
+      <div class="field"><label>Full name</label><input class="input" id="pf_name" value="${u.name}"></div>
+      <div class="field"><label>Mobile number</label>
+        <div class="input-group"><span class="prefix">+88</span><input class="input" id="pf_mobile" value="${u.mobile}"></div></div>
+      <div class="field"><label>District</label>
+        <select class="select" id="pf_district">${DISTRICTS.map(d => `<option ${d === u.district ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+      <div class="field"><label>Business name</label><input class="input" id="pf_biz" value="${u.business}"></div>
+      <div class="field"><label>Business type</label>
+        <select class="select" id="pf_biztype">${BUSINESS_TYPES.map(b => `<option value="${b.key}" ${b.key === u.businessType ? 'selected' : ''}>${b.label}</option>`).join('')}</select>
+        <div class="help">Determines whether you manage “${entityTermPlural()}”. Dealer/Distributor & Wholesaler → Shops; others → Customers.</div></div>
+      <button class="btn btn-primary mt-8" onclick="saveProfile()">Save changes</button>
+    </div>
+  </div>`;
+}
+function saveProfile() {
+  state.user.name = $('#pf_name').value.trim() || state.user.name;
+  state.user.mobile = $('#pf_mobile').value.trim();
+  state.user.district = $('#pf_district').value;
+  state.user.business = $('#pf_biz').value.trim();
+  state.user.businessType = $('#pf_biztype').value;
+  DB.save();
+  toast('Profile updated');
+  setTimeout(() => go('#/more'), 600);
+}
+
+/* ---------- Shops ---------- */
+function ScreenShops() {
+  const term = entityTerm(), termP = entityTermPlural();
+  const totMonth = state.shops.reduce((s, sh) => s + shopStats(sh.id).monthSale, 0);
+  const totDue = state.shops.reduce((s, sh) => s + shopStats(sh.id).due, 0);
+  const body = state.shops.length ? state.shops.map(s => {
+    const st = shopStats(s.id);
+    return `<div class="row-item" onclick="go('#/shop/${s.id}')">
+      <div class="row-thumb">${initials(s.name)}</div>
+      <div class="row-main"><div class="t">${s.name}</div><div class="s">${s.area}</div></div>
+      <div class="row-end">
+        <div class="amt">${money(st.monthSale)}</div>
+        <div class="meta">${st.due > 0 ? `<span style="color:var(--warn);font-weight:600">Due ${money(st.due)}</span>` : `<span style="color:var(--success)">No due</span>`}</div>
+      </div></div>`;
+  }).join('')
+    : emptyState(I.shop, `No ${termP.toLowerCase()} yet`, `Add the ${termP.toLowerCase()} you deal with.`, `Add ${term.toLowerCase()}`, null, 'openShopForm()');
+  return `<div class="screen">
+    ${topbar(termP, `${state.shops.length} ${termP.toLowerCase()}`, { back: '#/more', action: { label: '+ Add', onclick: 'openShopForm()' } })}
+    <div class="scroll">
+      ${state.shops.length ? `<div class="stat-grid" style="position:static;margin:2px 0 6px">
+        <div class="stat"><div class="ic g">${I.chart}</div><div class="val">${money(totMonth)}</div><div class="lbl">Sales this month</div></div>
+        <div class="stat"><div class="ic o">${I.doc}</div><div class="val">${money(totDue)}</div><div class="lbl">Current due</div></div>
+      </div>
+      <div class="section-title" style="margin-top:14px"><h2 style="font-size:14px">All ${termP.toLowerCase()}</h2><span class="muted" style="font-size:12px">Sales this month</span></div>` : ''}
+      <div class="list">${body}</div>
+    </div>
+    <button class="fab-mini" onclick="openShopForm()">${I.plus}</button>
+  </div>`;
+}
+function txnRow(inv) {
+  return `<div class="row-item" onclick="go('#/invoice/${inv.id}')">
+    <div class="row-thumb">${I.doc}</div>
+    <div class="row-main"><div class="t">${inv.id}</div><div class="s">${fmtDateTime(inv)}</div></div>
+    <div class="row-end"><div class="amt">${money(invTotal(inv))}</div><div class="meta">${statusBadge(inv.status)}</div></div>
+  </div>`;
+}
+function ScreenShopDetail(id) {
+  const term = entityTerm();
+  const shop = state.shops.find(s => s.id === id);
+  if (!shop) return `<div class="screen">${topbar(term, '', { back: '#/shops' })}<div class="scroll">${emptyState(I.shop, 'Not found', `This ${term.toLowerCase()} no longer exists.`)}</div></div>`;
+  const cutoff = ninetyDaysAgo();
+  const txns = state.invoices.filter(i => i.shopId === id && i.date >= cutoff)
+    .sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
+  const sales90 = txns.reduce((s, i) => s + invTotal(i), 0);
+  const received90 = txns.reduce((s, i) => s + invPaid(i), 0);
+  const due = shopStats(id).due;
+  const list = txns.length ? `<div class="list">${txns.map(txnRow).join('')}</div>`
+    : emptyState(I.doc, 'No transactions', 'No invoices in the last 90 days.');
+  return `<div class="screen">
+    ${topbar(shop.name, shop.area || term, { back: '#/shops', action: { label: 'Edit', onclick: `editShop('${id}')` } })}
+    <div class="scroll">
+      <div class="card" style="padding:16px">
+        <div style="display:flex;align-items:center;gap:13px">
+          <div class="row-thumb" style="width:48px;height:48px;font-size:16px">${initials(shop.name)}</div>
+          <div><div style="font-weight:700;font-size:15px">${shop.owner || shop.name}</div><div class="muted" style="font-size:12.5px">${shop.mobile || '—'}</div></div>
+        </div>
+        <div class="shop-stats mt-16">
+          <div><div class="v">${money(sales90)}</div><div class="l">Sales · 90d</div></div>
+          <div><div class="v" style="color:var(--success)">${money(received90)}</div><div class="l">Received</div></div>
+          <div><div class="v" style="color:var(--warn)">${money(due)}</div><div class="l">Current due</div></div>
+        </div>
+      </div>
+      <div class="section-title"><h2 style="font-size:14px">Transactions · last 90 days</h2><span class="muted" style="font-size:12px">${txns.length} total</span></div>
+      ${list}
+    </div>
+  </div>`;
+}
+function editShop(id) { openShopForm(state.shops.find(s => s.id === id)); }
+function openShopForm(shop, onSaved) {
+  window._onShopSaved = onSaved || null;
+  const term = entityTerm();
+  const host = document.getElementById('overlay-root');
+  const s = shop || { name: '', owner: '', mobile: '', area: '' };
+  host.innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeShare()">
+    <div class="share-sheet">
+      <div class="sheet-handle"></div>
+      <div style="font-weight:700;font-size:17px;margin-bottom:14px">${shop ? 'Edit' : 'Add'} ${term.toLowerCase()}</div>
+      <div class="field"><label>${term} name</label><input class="input" id="sf_name" value="${s.name}" placeholder="e.g. ${term === 'Shop' ? 'Karim Store' : 'Karim Mia'}"></div>
+      <div class="field"><label>Contact person</label><input class="input" id="sf_owner" value="${s.owner}" placeholder="Name"></div>
+      <div class="field"><label>Mobile</label><div class="input-group"><span class="prefix">+88</span><input class="input" id="sf_mobile" value="${s.mobile}"></div></div>
+      <div class="field"><label>Area / address</label><input class="input" id="sf_area" value="${s.area}" placeholder="Area, district"></div>
+      <button class="btn btn-primary" onclick="saveShop('${shop ? shop.id : ''}')">${shop ? 'Update' : 'Add'} ${term.toLowerCase()}</button>
+    </div></div>`;
+}
+function saveShop(id) {
+  const name = $('#sf_name').value.trim();
+  if (!name) return toast(`Enter ${entityTerm().toLowerCase()} name`, false);
+  const data = { name, owner: $('#sf_owner').value.trim(), mobile: $('#sf_mobile').value.trim(), area: $('#sf_area').value.trim() };
+  let shop;
+  if (id) { shop = state.shops.find(s => s.id === id); Object.assign(shop, data); }
+  else { shop = { id: 's' + Date.now(), ...data }; state.shops.push(shop); }
+  DB.save(); closeShare();
+  const cb = window._onShopSaved; window._onShopSaved = null;
+  if (cb) cb(shop); else renderInto(ScreenShops());
+  toast(id ? `${entityTerm()} updated` : `${entityTerm()} added`);
+}
+
+/* ---------- Products (user: My products) ---------- */
+function ScreenProducts() {
+  const own = ownProducts(), cat = myCatalogProducts();
+  const total = own.length + cat.length;
+  const ownRow = p => {
+    const on = isActive(p);
+    return `<div class="row-item ${on ? '' : 'is-inactive'}" onclick="editOwnProduct('${p.id}')">
+      ${prodThumb(p)}
+      <div class="row-main"><div class="t">${p.name} <span class="own-tag">Yours</span></div><div class="s">${p.brand ? p.brand + ' · ' : ''}${money(p.price)} / ${p.unit}</div></div>
+      <label class="switch" onclick="event.stopPropagation()"><input type="checkbox" ${on ? 'checked' : ''} onchange="toggleOwnProduct('${p.id}',this.checked)"><span class="sl"></span></label>
+    </div>`;
+  };
+  const catRow = p => {
+    const on = isActive(p);
+    return `<div class="row-item ${on ? '' : 'is-inactive'}">
+      ${prodThumb(p)}
+      <div class="row-main"><div class="t">${p.name}</div><div class="s">${p.brand ? p.brand + ' · ' : ''}${money(p.price)} / ${p.unit}${on ? '' : ' · unavailable'}</div></div>
+      <button class="mini-btn danger" onclick="removeMyProduct('${p.id}')">Remove</button>
+    </div>`;
+  };
+  const body = total ? `
+    ${own.length ? `<div class="section-title"><h2 style="font-size:14px">Your products</h2></div><div class="list">${own.map(ownRow).join('')}</div>` : ''}
+    ${cat.length ? `<div class="section-title" style="margin-top:${own.length ? '18px' : '4px'}"><h2 style="font-size:14px">From catalog</h2></div><div class="list">${cat.map(catRow).join('')}</div>` : ''}
+  ` : emptyState(I.box, 'No products yet', 'Create your own product or add from the catalog.');
+  return `<div class="screen">
+    ${topbar('Products', `${total} in your list`, { back: '#/more' })}
+    <div class="scroll">
+      <div class="item-actions" style="margin-bottom:14px">
+        <button class="mini-btn" onclick="openUserCatalog()">+ Add from catalog</button>
+        <button class="mini-btn" onclick="openOwnProductForm()">+ New product</button>
+      </div>
+      ${body}
+    </div>
+  </div>`;
+}
+function removeMyProduct(id) {
+  state.user.myProducts = (state.user.myProducts || []).filter(x => x !== id);
+  DB.save(); renderInto(ScreenProducts()); toast('Removed from your list');
+}
+/* user's own products: create / update / activate / delete */
+function editOwnProduct(id) { openOwnProductForm(ownProducts().find(p => p.id === id)); }
+function toggleOwnProduct(id, on) {
+  const p = ownProducts().find(x => x.id === id); if (!p) return;
+  p.active = on; DB.save(); renderInto(ScreenProducts());
+  toast(on ? `${p.name} activated` : `${p.name} deactivated`);
+}
+function deleteOwnProduct(id) {
+  state.user.ownProducts = ownProducts().filter(p => p.id !== id);
+  DB.save(); closeShare(); renderInto(ScreenProducts()); toast('Product deleted');
+}
+function openOwnProductForm(p) {
+  const host = document.getElementById('overlay-root');
+  const d = p || { name: '', sku: '', price: '', unit: 'pc', stock: '', img: '', active: true, brand: '' };
+  window._prodImg = (d.img && !d.img.startsWith('http')) ? d.img : '';
+  const imgUrl = (d.img && d.img.startsWith('http')) ? d.img : '';
+  const prev = window._prodImg ? `style="background-image:url('${window._prodImg}')"` : '';
+  host.innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeShare()">
+    <div class="share-sheet" style="max-height:92%;overflow-y:auto">
+      <div class="sheet-handle"></div>
+      <div style="font-weight:700;font-size:17px;margin-bottom:14px">${p ? 'Edit' : 'New'} product</div>
+      <label class="img-picker" id="prodImgPrev" ${prev}>
+        <input type="file" accept="image/*" style="display:none" onchange="readProdImg(this)">
+        <span class="img-hint">${I.image} ${window._prodImg ? 'Change image' : 'Upload image'}</span>
+      </label>
+      <div class="field"><label>or Image from link (URL)</label><input class="input" id="op_imgurl" value="${imgUrl}" placeholder="https://…/image.jpg"></div>
+      <div class="field"><label>Product name</label><input class="input" id="op_name" value="${d.name}" placeholder="e.g. Home-made Ghee 500g"></div>
+      <div class="row-flex">
+        <div class="field"><label>Brand</label><input class="input" id="op_brand" value="${d.brand || ''}" placeholder="Brand"></div>
+        <div class="field"><label>Unit</label><input class="input" id="op_unit" value="${d.unit}" placeholder="pc"></div>
+      </div>
+      <div class="row-flex">
+        <div class="field"><label>Price (${TK})</label><input class="input" id="op_price" type="number" value="${d.price}" placeholder="0"></div>
+        <div class="field"><label>Stock</label><input class="input" id="op_stock" type="number" value="${d.stock}" placeholder="0"></div>
+      </div>
+      <div class="field"><label>Status</label>
+        <div class="toggle-row"><span>Active — show in Create Invoice</span>
+          <label class="switch"><input type="checkbox" id="op_active" ${d.active !== false ? 'checked' : ''}><span class="sl"></span></label></div></div>
+      <button class="btn btn-primary" onclick="saveOwnProduct('${p ? p.id : ''}')">${p ? 'Update' : 'Add'} product</button>
+      ${p ? `<button class="btn btn-ghost mt-8" style="color:var(--danger)" onclick="deleteOwnProduct('${p.id}')">${I.trash} Delete product</button>` : ''}
+    </div></div>`;
+}
+function saveOwnProduct(id) {
+  const name = $('#op_name').value.trim();
+  if (!name) return toast('Enter product name', false);
+  const url = $('#op_imgurl').value.trim();
+  const data = { name, brand: $('#op_brand').value.trim(), unit: $('#op_unit').value.trim() || 'pc',
+    price: Number($('#op_price').value || 0), stock: Number($('#op_stock').value || 0),
+    img: url || window._prodImg || '', active: $('#op_active').checked, own: true, sku: 'OWN' };
+  if (!state.user.ownProducts) state.user.ownProducts = [];
+  if (id) Object.assign(state.user.ownProducts.find(p => p.id === id), data);
+  else state.user.ownProducts.push({ id: 'up' + Date.now(), ...data });
+  DB.save(); closeShare(); renderInto(ScreenProducts()); toast(id ? 'Product updated' : 'Product added');
+}
+/* user catalog: search + multi-select add */
+let ucSel = new Set(), ucQuery = '';
+function openUserCatalog() {
+  ucSel = new Set(); ucQuery = '';
+  const host = document.getElementById('overlay-root');
+  host.innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeShare()">
+    <div class="share-sheet" style="max-height:88%;display:flex;flex-direction:column">
+      <div class="sheet-handle"></div>
+      <div style="font-weight:700;font-size:16px">Add products</div>
+      <div class="muted" style="font-size:12.5px;margin:3px 0 10px">Search the catalog and select products to add to your list.</div>
+      <div class="input-group"><span class="prefix">${I.search}</span><input class="input" placeholder="Search products, brand, company" oninput="ucFilter(this.value)" autofocus></div>
+      <div class="uc-bar"><span id="ucCount">${ucVisible().length} products</span><button class="mini-btn" id="ucSelAll" onclick="ucSelectAll()">${ucSelAllLabel()}</button></div>
+      <div id="ucList" class="list" style="flex:1;overflow-y:auto;margin-top:10px">${ucRows()}</div>
+      <button class="btn btn-primary mt-12" id="ucAddBtn" onclick="addUserCatalogSelection()">${ucAddLabel()}</button>
+    </div></div>`;
+}
+function ucVisible() {
+  const q = ucQuery.toLowerCase();
+  const mine = new Set(state.user.myProducts || []);
+  return catalogForUser().filter(p => !mine.has(p.id) &&
+    (p.name.toLowerCase().includes(q) || (p.brand || '').toLowerCase().includes(q) || (p.company || '').toLowerCase().includes(q)));
+}
+function ucRows() {
+  const items = ucVisible();
+  if (!items.length) return '<p class="muted center mt-16">No products found</p>';
+  return items.map(p => {
+    const sel = ucSel.has(p.id);
+    return `<div class="row-item ${sel ? 'sel' : ''}" onclick="ucToggle('${p.id}')">
+      ${prodThumb(p)}
+      <div class="row-main"><div class="t">${p.name}</div><div class="s">${p.brand ? p.brand + ' · ' : ''}${money(p.price)} / ${p.unit}</div></div>
+      <span class="check-box ${sel ? 'on' : ''}">${sel ? I.check : ''}</span>
+    </div>`;
+  }).join('');
+}
+function ucAddLabel() { const n = ucSel.size; return n ? `Add ${n} to my list` : 'Add products'; }
+function ucAllSelected() { const v = ucVisible(); return v.length > 0 && v.every(p => ucSel.has(p.id)); }
+function ucSelAllLabel() { return ucAllSelected() ? 'Deselect all' : 'Select all'; }
+function updateUcChrome() {
+  const c = $('#ucCount'); if (c) c.textContent = `${ucVisible().length} products`;
+  const sa = $('#ucSelAll'); if (sa) sa.textContent = ucSelAllLabel();
+  const b = $('#ucAddBtn'); if (b) b.textContent = ucAddLabel();
+}
+function ucFilter(q) { ucQuery = q; const el = $('#ucList'); if (el) el.innerHTML = ucRows(); updateUcChrome(); }
+function ucToggle(id) {
+  if (ucSel.has(id)) ucSel.delete(id); else ucSel.add(id);
+  const el = $('#ucList'); if (el) el.innerHTML = ucRows();
+  updateUcChrome();
+}
+function ucSelectAll() {
+  const vis = ucVisible();
+  if (ucAllSelected()) vis.forEach(p => ucSel.delete(p.id));
+  else vis.forEach(p => ucSel.add(p.id));
+  const el = $('#ucList'); if (el) el.innerHTML = ucRows();
+  updateUcChrome();
+}
+function addUserCatalogSelection() {
+  if (!ucSel.size) return toast('Select products first', false);
+  const n = ucSel.size;
+  state.user.myProducts = [...(state.user.myProducts || []), ...ucSel];
+  DB.save(); closeShare(); renderInto(ScreenProducts()); toast(`${n} added to your list`);
+}
+function rerenderProducts() { renderInto(location.hash.startsWith('#/admin') ? ScreenAdminProducts() : ScreenProducts()); }
+function toggleProduct(id, on) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  p.active = on; DB.save();
+  rerenderProducts();
+  toast(on ? `${p.name} activated` : `${p.name} hidden from invoices`);
+}
+function deleteProduct(id) {
+  const p = state.products.find(x => x.id === id);
+  state.products = state.products.filter(x => x.id !== id);
+  admSel.delete(id);
+  DB.save(); rerenderProducts(); toast(`${p ? p.name : 'Product'} deleted`);
+}
+function bulkDeleteProducts() {
+  const n = admSel.size; if (!n) return;
+  state.products = state.products.filter(p => !admSel.has(p.id));
+  admSel = new Set();
+  DB.save(); renderInto(ScreenAdminProducts()); toast(`${n} product${n > 1 ? 's' : ''} deleted`);
+}
+function editProduct(id) { openProductForm(state.products.find(p => p.id === id)); }
+function openProductForm(p) {
+  const host = document.getElementById('overlay-root');
+  const d = p || { name: '', sku: '', price: '', unit: 'pc', stock: '', img: '', active: true };
+  window._prodImg = d.img || '';
+  const prev = d.img ? `style="background-image:url('${d.img}')"` : '';
+  host.innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeShare()">
+    <div class="share-sheet" style="max-height:90%;overflow-y:auto">
+      <div class="sheet-handle"></div>
+      <div style="font-weight:700;font-size:17px;margin-bottom:14px">${p ? 'Edit' : 'Add'} product</div>
+      <label class="img-picker" id="prodImgPrev" ${prev}>
+        <input type="file" accept="image/*" style="display:none" onchange="readProdImg(this)">
+        <span class="img-hint">${I.image} ${d.img ? 'Change image' : 'Add product image (optional)'}</span>
+      </label>
+      <div class="field"><label>Product name</label><input class="input" id="qf_name" value="${d.name}" placeholder="e.g. Pran Juice 250ml"></div>
+      <div class="row-flex">
+        <div class="field"><label>SKU</label><input class="input" id="qf_sku" value="${d.sku}" placeholder="SKU"></div>
+        <div class="field"><label>Unit</label><input class="input" id="qf_unit" value="${d.unit}" placeholder="pc"></div>
+      </div>
+      <div class="row-flex">
+        <div class="field"><label>Price (${TK})</label><input class="input" id="qf_price" type="number" value="${d.price}" placeholder="0"></div>
+        <div class="field"><label>Stock</label><input class="input" id="qf_stock" type="number" value="${d.stock}" placeholder="0"></div>
+      </div>
+      <div class="field"><label>Status</label>
+        <div class="toggle-row"><span>Active — show in Create Invoice</span>
+          <label class="switch"><input type="checkbox" id="qf_active" ${d.active !== false ? 'checked' : ''}><span class="sl"></span></label></div></div>
+      <button class="btn btn-primary" onclick="saveProduct('${p ? p.id : ''}')">${p ? 'Update' : 'Add'} product</button>
+    </div></div>`;
+}
+function readProdImg(input) {
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => { window._prodImg = e.target.result; const pv = $('#prodImgPrev'); pv.style.backgroundImage = `url('${e.target.result}')`; pv.querySelector('.img-hint').innerHTML = I.image + ' Change image'; };
+  r.readAsDataURL(f);
+}
+function saveProduct(id) {
+  const name = $('#qf_name').value.trim();
+  if (!name) return toast('Enter product name', false);
+  const data = { name, sku: $('#qf_sku').value.trim() || 'SKU', unit: $('#qf_unit').value.trim() || 'pc',
+    price: Number($('#qf_price').value || 0), stock: Number($('#qf_stock').value || 0),
+    img: window._prodImg || '', active: $('#qf_active').checked };
+  if (id) Object.assign(state.products.find(p => p.id === id), data);
+  else state.products.push({ id: 'p' + Date.now(), ...data });
+  DB.save(); closeShare(); rerenderProducts(); toast(id ? 'Product updated' : 'Product added');
+}
+
+/* ---------- Settings ---------- */
+function ScreenSettings() {
+  const u = state.user;
+  const m = (icon, a, b, onclick) => `<div class="menu-item" onclick="${onclick || "toast('Coming soon')"}">
+    <span class="mic">${icon}</span><div class="mt"><div class="a">${a}</div><div class="b">${b}</div></div>${I.chevR}</div>`;
+  return `<div class="screen">
+    ${topbar('Settings', 'Preferences', { back: '#/more' })}
+    <div class="scroll no-nav">
+      <div class="section-title"><h2>Business</h2></div>
+      <div class="menu-card">
+        ${m(I.user, 'Profile & account', `${u.name} · ${u.mobile}`, "go('#/profile')")}
+        ${m(I.shop, 'Business info', u.business, "go('#/profile')")}
+        ${m(I.doc, 'Invoice template', 'Logo, footer, terms')}
+      </div>
+      <div class="section-title"><h2>Preferences</h2></div>
+      <div class="menu-card">
+        ${m(I.gear, 'Currency', 'BDT (৳)')}
+        ${m(I.bell, 'Notifications', 'Sales & due reminders')}
+        ${m(I.grid, 'Language', 'English / বাংলা')}
+      </div>
+      <div class="section-title"><h2>Admin</h2></div>
+      <div class="menu-card">
+        ${m(I.gear, 'Admin portal', 'Manage users, products & offers', "go('#/admin')")}
+      </div>
+      <div class="section-title"><h2>Data</h2></div>
+      <div class="menu-card">
+        ${m(I.share, 'Backup & sync', 'Last synced just now')}
+        <div class="menu-item" onclick="resetDemo()"><span class="mic">${I.trash}</span><div class="mt"><div class="a">Reset demo data</div><div class="b">Restore sample shops & invoices</div></div>${I.chevR}</div>
+      </div>
+      <button class="btn btn-ghost mt-20" onclick="logout()" style="color:var(--danger)">${I.logout} Log out</button>
+    </div>
+  </div>`;
+}
+function resetDemo() {
+  localStorage.removeItem('bluebill');
+  state = JSON.parse(JSON.stringify(seed));
+  toast('Demo data reset');
+  setTimeout(() => go('#/home'), 500);
+}
+
+/* ---------- Empty state ---------- */
+function emptyState(icon, title, text, cta, hash, onclick) {
+  const btn = cta ? `<button class="btn btn-primary sm mt-16" onclick="${onclick || `go('${hash}')`}">${cta}</button>` : '';
+  return `<div class="empty"><div class="ec">${icon}</div><h3>${title}</h3><p>${text}</p>${btn}</div>`;
+}
+
+/* ============================================================
+   ADMIN PORTAL
+   ============================================================ */
+let admSel = new Set(); // selected product ids for bulk delete
+function adminShell(active, body, footer) {
+  const tab = (key, label, hash) => `<button class="${active === key ? 'active' : ''}" onclick="go('${hash}')">${label}</button>`;
+  return `<div class="screen admin">
+    <div class="admin-top">
+      <div class="admin-brand">Blue<span>Bill</span> · Admin</div>
+      <button class="admin-exit" onclick="go('#/home')">${I.logout} Exit</button>
+    </div>
+    <div class="admin-tabs">
+      ${tab('users', 'Users', '#/admin/users')}
+      ${tab('products', 'Products', '#/admin/products')}
+      ${tab('offers', 'Offers', '#/admin/offers')}
+    </div>
+    <div class="scroll no-nav">${body}</div>
+    ${footer || ''}
+  </div>`;
+}
+
+/* --- Admin: Users --- */
+function ScreenAdminUsers() {
+  const rows = state.adminUsers.map(u => {
+    const term = (u.businessType === 'dealer' || u.businessType === 'wholesaler') ? 'Shops' : 'Customers';
+    return `<div class="adm-card ${u.active ? '' : 'is-inactive'}">
+      <div class="adm-head">
+        <div class="row-thumb">${initials(u.name)}</div>
+        <div class="adm-main"><div class="adm-name">${u.name}</div><div class="adm-sub">${u.mobile}</div></div>
+        <span class="badge ${u.active ? 'paid' : 'due'}">${u.active ? 'Active' : 'Inactive'}</span>
+      </div>
+      <div class="adm-tags">
+        <span class="adm-tag">${bizLabel(u.businessType)}</span>
+        <span class="adm-tag">${term}: <b>${u.accounts}</b></span>
+        <span class="adm-tag">Invoices: <b>${u.invoices}</b></span>
+      </div>
+      <div class="adm-row-actions">
+        <button class="mini-btn" onclick="toggleAdminUser('${u.id}')">${u.active ? 'Deactivate' : 'Activate'}</button>
+        <button class="mini-btn danger" onclick="deleteAdminUser('${u.id}')">${I.trash} Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+  const active = state.adminUsers.filter(u => u.active).length;
+  return adminShell('users', `
+    <div class="stat-grid" style="position:static;margin:0 0 14px">
+      <div class="stat"><div class="ic b">${I.user}</div><div class="val">${state.adminUsers.length}</div><div class="lbl">Total users</div></div>
+      <div class="stat"><div class="ic g">${I.check}</div><div class="val">${active}</div><div class="lbl">Active</div></div>
+    </div>
+    <div class="list">${rows}</div>`);
+}
+function toggleAdminUser(id) { const u = state.adminUsers.find(x => x.id === id); u.active = !u.active; DB.save(); renderInto(ScreenAdminUsers()); toast(u.active ? 'User activated' : 'User deactivated'); }
+function deleteAdminUser(id) { const u = state.adminUsers.find(x => x.id === id); state.adminUsers = state.adminUsers.filter(x => x.id !== id); DB.save(); renderInto(ScreenAdminUsers()); toast(`${u ? u.name : 'User'} deleted`); }
+
+/* --- Admin: Products --- */
+function visLabel(p) {
+  if (!p.visibleTo || p.visibleTo === 'all') return 'All users';
+  const n = Array.isArray(p.visibleTo) ? p.visibleTo.length : 0;
+  return n ? `${n} user${n > 1 ? 's' : ''}` : 'No users';
+}
+function ScreenAdminProducts() {
+  const rows = state.products.map(p => {
+    const on = isActive(p), checked = admSel.has(p.id);
+    return `<div class="adm-card ${on ? '' : 'is-inactive'}">
+      <div class="adm-head">
+        <span class="check-box ${checked ? 'on' : ''}" id="cb-${p.id}" onclick="admToggleSel('${p.id}')">${checked ? I.check : ''}</span>
+        ${prodThumb(p)}
+        <div class="adm-main"><div class="adm-name">${p.name}</div><div class="adm-sub">${p.brand || '—'} · ${p.company || '—'}</div></div>
+        <div class="adm-price">${money(p.price)}</div>
+      </div>
+      ${p.desc ? `<div class="adm-desc">${p.desc}</div>` : ''}
+      <div class="adm-tags">
+        <span class="adm-tag">${on ? 'Active' : 'Inactive'}</span>
+        <span class="adm-tag">👁 ${visLabel(p)}</span>
+        <span class="adm-tag">Stock: <b>${p.stock}</b></span>
+      </div>
+      <div class="adm-row-actions">
+        <div style="flex:1"></div>
+        <button class="mini-btn" onclick="toggleProduct('${p.id}',${!on})">${on ? 'Deactivate' : 'Activate'}</button>
+        <button class="mini-btn" onclick="openAdminProductForm(state.products.find(x=>x.id==='${p.id}'))">${I.edit}</button>
+        <button class="mini-btn danger" onclick="deleteProduct('${p.id}')">${I.trash}</button>
+      </div>
+    </div>`;
+  }).join('');
+  const footer = `<div id="admBulkBar" class="adm-bulkbar" style="${admSel.size ? '' : 'display:none'}">${admSel.size ? admBulkInner() : ''}</div>`;
+  return adminShell('products', `
+    <div class="adm-toolbar">
+      <button class="btn btn-primary sm" onclick="openAdminProductForm()">+ Add product</button>
+      <label class="btn btn-ghost sm" style="position:relative;overflow:hidden">${I.download} Upload list<input type="file" accept=".csv,.txt,.xlsx,.xls" onchange="adminUploadList(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+    </div>
+    <div class="adm-links">
+      <a onclick="downloadSample()">⬇ Sample format (CSV)</a>
+      <a onclick="downloadProductList()">⬇ Download product list</a>
+    </div>
+    <div class="muted" style="font-size:11.5px;margin:8px 2px 0">Columns: name, price, company, brand, unit, stock, image-url</div>
+    <div class="list mt-12">${rows}</div>`, footer);
+}
+function admBulkInner() {
+  return `<span class="adm-bulk-n">${admSel.size} selected</span>
+    <button class="mini-btn" onclick="bulkSetActive(true)">Activate</button>
+    <button class="mini-btn" onclick="bulkSetActive(false)">Deactivate</button>
+    <button class="mini-btn danger" onclick="bulkDeleteProducts()">${I.trash} Delete</button>`;
+}
+function admToggleSel(id) {
+  const on = !admSel.has(id);
+  if (on) admSel.add(id); else admSel.delete(id);
+  const cb = document.getElementById('cb-' + id);
+  if (cb) { cb.classList.toggle('on', on); cb.innerHTML = on ? I.check : ''; }
+  const bar = document.getElementById('admBulkBar');
+  if (bar) { if (admSel.size) { bar.style.display = ''; bar.innerHTML = admBulkInner(); } else bar.style.display = 'none'; }
+}
+function bulkSetActive(on) {
+  const n = admSel.size; if (!n) return;
+  state.products.forEach(p => { if (admSel.has(p.id)) p.active = on; });
+  DB.save(); renderInto(ScreenAdminProducts()); toast(`${n} product${n > 1 ? 's' : ''} ${on ? 'activated' : 'deactivated'}`);
+}
+function downloadFile(name, content, type) {
+  const blob = new Blob([content], { type }); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function csvCell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function downloadSample() {
+  const csv = 'name,price,company,brand,unit,stock,image-url\n'
+    + 'Pran Lychee Drink 250ml,25,PRAN-RFL Group,Pran,pc,500,\n'
+    + 'ACI Aerosol 400ml,420,ACI Limited,ACI,pc,80,https://picsum.photos/seed/aci/200\n'
+    + 'Rupchanda Soybean Oil 2L,360,Bangladesh Edible Oil,Rupchanda,btl,120,\n';
+  downloadFile('bluebill-products-sample.csv', csv, 'text/csv');
+  toast('Sample CSV downloaded');
+}
+function downloadProductList() {
+  const head = 'name,price,company,brand,unit,stock,active,image-url';
+  const rows = state.products.map(p => [p.name, p.price, p.company || '', p.brand || '', p.unit, p.stock, isActive(p) ? 'yes' : 'no', (p.img || '').startsWith('http') ? p.img : ''].map(csvCell).join(','));
+  downloadFile('bluebill-products.csv', head + '\n' + rows.join('\n'), 'text/csv');
+  toast('Product list downloaded');
+}
+function adminUploadList(input) {
+  const f = input.files[0]; if (!f) return;
+  if (/\.xlsx?$/i.test(f.name)) { input.value = ''; return toast('Excel detected — in Excel use “Save As → CSV”, then upload. Tap “Sample format”.', false); }
+  const r = new FileReader();
+  r.onload = e => {
+    const lines = e.target.result.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    let n = 0;
+    lines.forEach((line, i) => {
+      const c = line.split(',').map(x => x.trim());
+      if (i === 0 && /name/i.test(c[0]) && /price/i.test(c[1] || '')) return; // header
+      if (!c[0]) return;
+      state.products.push({ id: 'p' + Date.now() + '_' + i, name: c[0], price: Number(c[1] || 0), company: c[2] || '', brand: c[3] || '', unit: c[4] || 'pc', stock: Number(c[5] || 0), img: (c[6] || '').trim(), sku: 'SKU', active: true, desc: '', visibleTo: 'all' });
+      n++;
+    });
+    DB.save(); renderInto(ScreenAdminProducts()); toast(n ? `Imported ${n} product${n > 1 ? 's' : ''}` : 'No products found in file', n > 0);
+  };
+  r.readAsText(f);
+}
+let afVisMode = 'all', afVisSet = new Set();
+function openAdminProductForm(p) {
+  const host = document.getElementById('overlay-root');
+  const d = p || { name: '', sku: '', price: '', unit: 'pc', stock: '', img: '', active: true, company: '', brand: '', desc: '', visibleTo: 'all' };
+  window._prodImg = (d.img && !d.img.startsWith('http')) ? d.img : '';
+  const imgUrl = (d.img && d.img.startsWith('http')) ? d.img : '';
+  afVisMode = (!d.visibleTo || d.visibleTo === 'all') ? 'all' : 'specific';
+  afVisSet = new Set(Array.isArray(d.visibleTo) ? d.visibleTo : []);
+  const prev = window._prodImg ? `style="background-image:url('${window._prodImg}')"` : '';
+  const userChecks = state.adminUsers.map(u => `<label class="vis-user"><input type="checkbox" ${afVisSet.has(u.id) ? 'checked' : ''} onchange="afVisToggle('${u.id}',this.checked)"> ${u.name}</label>`).join('');
+  host.innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeShare()">
+    <div class="share-sheet" style="max-height:92%;overflow-y:auto">
+      <div class="sheet-handle"></div>
+      <div style="font-weight:700;font-size:17px;margin-bottom:14px">${p ? 'Edit' : 'Add'} product</div>
+      <label class="img-picker" id="prodImgPrev" ${prev}>
+        <input type="file" accept="image/*" style="display:none" onchange="readProdImg(this)">
+        <span class="img-hint">${I.image} ${window._prodImg ? 'Change image' : 'Upload image'}</span>
+      </label>
+      <div class="field"><label>or Image from link (URL)</label><input class="input" id="af_imgurl" value="${imgUrl}" placeholder="https://…/image.jpg"></div>
+      <div class="field"><label>Product name</label><input class="input" id="af_name" value="${d.name}" placeholder="e.g. Pran Juice 250ml"></div>
+      <div class="row-flex">
+        <div class="field"><label>Company name</label><input class="input" id="af_company" value="${d.company || ''}" placeholder="Company"></div>
+        <div class="field"><label>Brand name</label><input class="input" id="af_brand" value="${d.brand || ''}" placeholder="Brand"></div>
+      </div>
+      <div class="field"><label>Description</label><textarea class="input" id="af_desc" rows="2" placeholder="Short description">${d.desc || ''}</textarea></div>
+      <div class="row-flex">
+        <div class="field"><label>SKU</label><input class="input" id="af_sku" value="${d.sku}" placeholder="SKU"></div>
+        <div class="field"><label>Unit</label><input class="input" id="af_unit" value="${d.unit}" placeholder="pc"></div>
+      </div>
+      <div class="row-flex">
+        <div class="field"><label>Price (${TK})</label><input class="input" id="af_price" type="number" value="${d.price}" placeholder="0"></div>
+        <div class="field"><label>Stock</label><input class="input" id="af_stock" type="number" value="${d.stock}" placeholder="0"></div>
+      </div>
+      <div class="field"><label>Visible to</label>
+        <div class="segment">
+          <button id="vmAll" class="${afVisMode === 'all' ? 'active' : ''}" onclick="setVisMode('all')">All users</button>
+          <button id="vmSpec" class="${afVisMode === 'specific' ? 'active' : ''}" onclick="setVisMode('specific')">Specific users</button>
+        </div>
+        <div id="visUsers" class="vis-users" style="${afVisMode === 'all' ? 'display:none' : ''}">${userChecks}</div>
+        <div class="help">By default a product is visible to all users. Choose specific users to restrict it.</div>
+      </div>
+      <div class="field"><label>Status</label>
+        <div class="toggle-row"><span>Active — available to users</span>
+          <label class="switch"><input type="checkbox" id="af_active" ${d.active !== false ? 'checked' : ''}><span class="sl"></span></label></div></div>
+      <button class="btn btn-primary" onclick="saveAdminProduct('${p ? p.id : ''}')">${p ? 'Update' : 'Add'} product</button>
+    </div></div>`;
+}
+function setVisMode(m) {
+  afVisMode = m;
+  const u = $('#visUsers'); if (u) u.style.display = m === 'all' ? 'none' : '';
+  const a = $('#vmAll'), s = $('#vmSpec');
+  if (a) a.classList.toggle('active', m === 'all');
+  if (s) s.classList.toggle('active', m === 'specific');
+}
+function afVisToggle(uid, on) { if (on) afVisSet.add(uid); else afVisSet.delete(uid); }
+function saveAdminProduct(id) {
+  const name = $('#af_name').value.trim();
+  if (!name) return toast('Enter product name', false);
+  const url = $('#af_imgurl').value.trim();
+  const visibleTo = (afVisMode === 'all' || afVisSet.size === 0) ? 'all' : [...afVisSet];
+  const data = { name, company: $('#af_company').value.trim(), brand: $('#af_brand').value.trim(), desc: $('#af_desc').value.trim(),
+    sku: $('#af_sku').value.trim() || 'SKU', unit: $('#af_unit').value.trim() || 'pc',
+    price: Number($('#af_price').value || 0), stock: Number($('#af_stock').value || 0),
+    img: url || window._prodImg || '', active: $('#af_active').checked, visibleTo };
+  if (id) Object.assign(state.products.find(p => p.id === id), data);
+  else state.products.push({ id: 'p' + Date.now(), ...data });
+  DB.save(); closeShare(); renderInto(ScreenAdminProducts()); toast(id ? 'Product updated' : 'Product added');
+}
+
+/* --- Admin: Offers --- */
+function ScreenAdminOffers() {
+  const rows = state.offers.map(o => {
+    const on = o.enabled !== false;
+    const mini = o.img ? `background-image:url('${o.img}')` : `background:${o.color}`;
+    return `<div class="adm-card">
+      <div class="adm-head">
+        <div class="offer-mini" style="${mini}">${o.img ? '' : (o.emoji || '🎁')}</div>
+        <div class="adm-main"><div class="adm-name">${o.headline}</div><div class="adm-sub">${offerDateRange(o)} · ${daysLeftLabel(o)}</div></div>
+        <span class="badge ${on ? 'paid' : 'due'}">${on ? 'Live' : 'Off'}</span>
+      </div>
+      <div class="adm-desc">${o.desc}</div>
+      <div class="adm-row-actions">
+        <button class="mini-btn" onclick="toggleOffer('${o.id}')">${on ? 'Deactivate' : 'Activate'}</button>
+        <button class="mini-btn" onclick="openOfferForm(state.offers.find(x=>x.id==='${o.id}'))">${I.edit} Update</button>
+        <button class="mini-btn danger" onclick="deleteOffer('${o.id}')">${I.trash}</button>
+      </div>
+    </div>`;
+  }).join('');
+  return adminShell('offers', `
+    <div class="adm-toolbar"><button class="btn btn-primary sm" onclick="openOfferForm()">+ Create new offer</button></div>
+    <div class="list mt-12">${rows}</div>`);
+}
+function toggleOffer(id) { const o = state.offers.find(x => x.id === id); o.enabled = o.enabled === false; DB.save(); renderInto(ScreenAdminOffers()); toast(o.enabled ? 'Offer activated' : 'Offer deactivated'); }
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function renderInto(html) { app().innerHTML = html; }
+
+const routes = {
+  '/login': ScreenLogin,
+  '/onboard-type': ScreenOnboardType,
+  '/onboard-profile': ScreenOnboardProfile,
+  '/home': ScreenHome,
+  '/invoices': ScreenInvoices,
+  '/create': ScreenCreate,
+  '/reports': ScreenReports,
+  '/offers': ScreenOffers,
+  '/more': ScreenMore,
+  '/profile': ScreenProfile,
+  '/shops': ScreenShops,
+  '/products': ScreenProducts,
+  '/settings': ScreenSettings,
+  '/admin/users': ScreenAdminUsers,
+  '/admin/products': ScreenAdminProducts,
+  '/admin/offers': ScreenAdminOffers,
+};
+
+function router() {
+  closeShare();
+  const raw = location.hash.replace(/^#/, '') || '/home';
+  if (!session.loggedIn && raw !== '/login') { renderInto(ScreenLogin()); return; }
+  // force onboarding until completed
+  if (session.loggedIn && !isOnboarded() && !raw.startsWith('/onboard')) { location.hash = '#/onboard-type'; return; }
+
+  // dynamic: /invoice/:id
+  if (raw.startsWith('/invoice/')) { renderInto(ScreenInvoiceDetail(raw.split('/')[2])); window.scrollTo(0,0); return; }
+  // dynamic: /shop/:id
+  if (raw.startsWith('/shop/')) { renderInto(ScreenShopDetail(raw.split('/')[2])); window.scrollTo(0,0); return; }
+  // dynamic: /edit/:id  (edit existing invoice)
+  if (raw.startsWith('/edit/')) { renderInto(ScreenEditInvoice(raw.split('/')[2])); window.scrollTo(0,0); return; }
+  // admin landing -> users
+  if (raw === '/admin') { location.hash = '#/admin/users'; return; }
+
+  const fn = routes[raw];
+  renderInto((fn || ScreenHome)());
+  const sc = document.querySelector('.scroll');
+  if (sc) sc.scrollTop = 0;
+}
+
+window.addEventListener('hashchange', router);
+window.addEventListener('load', () => {
+  if (!session.loggedIn) location.hash = '#/login';
+  router();
+});
+// initial paint (in case load already fired)
+router();
+
+  </script>
+</body>
+</html>
